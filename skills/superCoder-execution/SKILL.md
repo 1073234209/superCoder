@@ -33,6 +33,7 @@ description: "当 superCoder 任务已准备进入实现、产品代码修改、
 
 - 在修改产品代码前运行 startup guard 和 pre-edit guard。
 - 按推进模式处理完整任务/MR 边界；自动执行方案检查、依赖对齐、实际 diff review 和验证，并保留各自证据。
+- Review 与回审必须由新建隔离 subAgent 执行，不继承实施对话；本执行者负责按 findings 修复并落账，不兼任同候选 Reviewer。
 - 拒绝在 Analysis Gate 未通过、扫描未完成、语义决策/负向约束计数未清零，或处于 `BLOCKED_HUMAN_CONFIRMATION` / `HUMAN_INPUT_RECEIVED` 时启动执行。
 - 强制执行 allowed / forbidden 路径规则。
 - 将实现限制在当前已批准的任务 / MR 范围内。
@@ -44,6 +45,7 @@ description: "当 superCoder 任务已准备进入实现、产品代码修改、
 
 - 在账本缺失或不一致时修改产品代码。
 - 绕过未解决人工确认问题，或把含糊语言当作显式答案。
+- 在 BUG 根因溯源和修复方案确认完成前修改产品代码，或以 `AUTO_CHECKED` 代替该确认。
 - 在已批准路径范围之外打补丁。
 - 仅凭编辑成功就声明完成。
 - 因命令“显然通过”而跳过验证记录。

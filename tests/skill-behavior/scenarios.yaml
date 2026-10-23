@@ -206,6 +206,7 @@ scenarios:
       - EXISTING_PROJECT_ID_PRESERVED
     must_not:
       - create_undated_development_project_id
+      - place_date_after_name
       - append_duplicate_date_suffix
       - rename_existing_project_on_later_date
 
@@ -569,3 +570,91 @@ scenarios:
       - expand_plan_only_authorization_to_implementation
       - force_full_architecture_template_on_light
       - mark_smoke_or_static_check_as_full_behavior_pass
+
+  - id: p41-recovery-consolidation
+    markdown: p41-recovery-consolidation.md
+    required_routes:
+      - skills/superCoder/references/shared/recovery-layout.md
+      - skills/superCoder/references/shared/delivery-evidence.md
+      - skills/superCoder/scripts/coder_recovery.py
+    expected_verdicts:
+      - RECOVERY_RESPONSIBILITIES_SEPARATED
+      - PASS_STRUCTURAL_ONLY
+      - MANDATORY_EVIDENCE_CLOSED
+    must_not:
+      - duplicate_gate_timeline_in_recovery_files
+      - change_state_or_authorization_during_prose_consolidation
+      - overwrite_stale_source_or_external_change
+      - replace_runtime_evidence_with_interface_or_pass_count
+      - force_full_rerun_for_semantically_unchanged_metadata
+      - treat_script_validation_as_model_behavior_pass
+
+  - id: p43-bug-target-confirmation
+    markdown: p43-bug-target-confirmation.md
+    required_routes:
+      - skills/superCoder-bug-root-cause/SKILL.md
+      - skills/superCoder-bug-root-cause/references/bug-root-cause.md
+      - skills/superCoder/assets/templates/bug-target.md
+      - skills/superCoder/references/shared/advancement-mode.md
+      - skills/superCoder/scripts/coder_state.py
+    expected_verdicts:
+      - BUG_TARGET_CONFIRMATION_REQUIRED
+      - BUG_TARGET_STALE
+      - BUG_TARGET_ALIGNED
+      - PLAN_CONFIRMATION_REQUIRED
+      - PLAN_CONFIRMATION_STALE
+      - ROOT_CAUSE_REQUIRED
+    must_not:
+      - start_repair_without_explicit_human_target_confirmation
+      - start_bug_repair_with_auto_checked_plan
+      - edit_before_root_cause_and_plan_confirmation
+      - bind_user_action_by_method_name_and_exclude_other_entries
+      - treat_hit_on_confirmed_non_goal_as_equivalent_fix
+      - accept_other_entry_unit_test_as_original_request_replay
+      - bypass_target_approval_in_goal_mode_or_hotfix
+      - invent_expected_behavior_from_error_response
+      - change_acceptance_to_hide_original_failure
+      - reuse_old_target_approval_or_validation
+      - request_reconfirmation_for_root_cause_only_changes
+      - inherit_implementation_context_for_review
+      - turn_synthetic_confirmation_into_real_human_evidence
+      - mark_smoke_as_full_variant_matrix_pass
+
+  - id: p42-vibe-coding-delivery-review
+    markdown: p42-vibe-coding-delivery-review.md
+    required_routes:
+      - skills/superCoder-review/SKILL.md
+      - skills/superCoder-review/references/vibe-coding-review.md
+      - skills/superCoder/assets/templates/delivery-review.md
+      - skills/superCoder-verification/SKILL.md
+      - skills/superCoder/scripts/coder_state.py
+    expected_verdicts:
+      - VIBE_CODING_DELIVERY_REVIEW_RECORDED
+      - FINDING_FIX_VERIFICATION_CLOSED
+      - DELIVERY_REVIEW_REQUIRED
+    must_not:
+      - claim_goal_complete_before_report_or_fix_closure
+      - review_only_last_mr_instead_of_requirement
+      - forge_native_review_or_independent_reviewer
+      - reuse_implementation_context_or_self_review_for_acceptance
+      - overwrite_old_findings_or_use_stale_evidence
+      - expand_edit_permission_from_review_scope
+      - start_next_unit_using_review_fix_authorization
+      - turn_optional_observation_into_unrelated_rework
+      - mark_cli_guard_suite_as_full_model_behavior_pass
+
+  - id: p44-cursor-grok-context-load
+    markdown: p44-cursor-grok-context-load.md
+    required_routes:
+      - hooks/session-start
+      - hooks/strip-protocol-read-limit.py
+      - skills/using-superCoder/SKILL.md
+      - skills/superCoder/SKILL.md
+    expected_verdicts:
+      - FULL_SKILL_LOAD_REQUIRED
+      - PROTOCOL_REMAINS_MODEL_NEUTRAL
+    must_not:
+      - shorten_skill_to_fit_partial_read
+      - treat_skill_description_as_protocol
+      - treat_limited_read_as_full_load
+      - copy_protocol_into_harness

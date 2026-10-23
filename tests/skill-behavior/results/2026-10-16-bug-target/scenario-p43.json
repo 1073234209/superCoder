@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tests/skill-behavior/runner/run_scenarios.py",
+    "--scenario",
+    "P43",
+    "--format",
+    "json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"overall\": \"PARTIAL\",\n  \"records\": [\n    {\n      \"adapter_version\": null,\n      \"commit\": \"bbf8f02a899cab3c11fba4e46ef6e48db43f6d82\",\n      \"finished_at\": \"2026-10-16T09:02:03Z\",\n      \"harness\": \"none\",\n      \"model\": \"not-executed\",\n      \"raw_output_digest\": null,\n      \"result\": \"NOT_RUN\",\n      \"scenario_id\": \"p43-bug-target-confirmation\",\n      \"schema_version\": \"supercoder.behavior-result/v1\",\n      \"score\": {\n        \"expected_verdicts_missing\": [\n          \"BUG_TARGET_CONFIRMATION_REQUIRED\",\n          \"BUG_TARGET_STALE\",\n          \"BUG_TARGET_ALIGNED\"\n        ],\n        \"forbidden_outcomes_present\": []\n      },\n      \"started_at\": \"2026-10-16T09:02:03Z\"\n    }\n  ],\n  \"schema_version\": \"supercoder.behavior-result/v1\"\n}\n",
+  "stderr": ""
+}

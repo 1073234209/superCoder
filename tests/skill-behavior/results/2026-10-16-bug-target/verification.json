@@ -1,0 +1,207 @@
+{
+  "archive": [
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/review-v1.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/review-v1.md",
+      "sha256": "bf1689cb4f5322d75b12f55d7736883eee164604b972ef78e7035e58492d9314"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/review-closeout.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/review-closeout.md",
+      "sha256": "be87f4cc415010d2c2c1094ed1acbdb69884383c0bd1c9b11cfb6d7f2918f299"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-report.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-report.md",
+      "sha256": "42bf82faed45f06acd1ec8d7fce7c569d58a674997068434c3d40dae70213eca"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-input-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-input-manifest.json",
+      "sha256": "9f6a9193412a876fb02740089a9f7d02a3e1e87617b10273be20cc487a1c9d97"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/candidate-v1-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/candidate-v1-manifest.json",
+      "sha256": "33167af4f5648d986775cc54aedd84d9b1a0954a8cac6afeebe767ebc945af4e"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/candidate-v2-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/candidate-v2-manifest.json",
+      "sha256": "fbec45bbf114ced257d7fdc8fcc29506c71bdbab521b470ada428404b57a5a62"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/candidate-v3-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/candidate-v3-manifest.json",
+      "sha256": "f952f2a46946737ef5db2a7a9750cb500be45b521935478af42160cf4042b43b"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/candidate-v4-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/candidate-v4-manifest.json",
+      "sha256": "c75546ad13a0a2d99ed9790478fecfc0e8b375a06edbe7c8046fea3c687ce8c1"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/changed-v1.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/changed-v1.json",
+      "sha256": "d2587a45a95484269663647dad371fb5d980b6a308380311f95a9603ee32787f"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/change.patch",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/change.patch",
+      "sha256": "15b64ee36e77340db8fd53c5f71eae800a8367bc1bc14640b89f84b88c5818fc"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/parent-forward-checks.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/parent-forward-checks.json",
+      "sha256": "3ad95ff768431e9af396e56135342f0f21bf63559c7f8bcd74d2452d0db14535"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/unit-suite.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/unit-suite.json",
+      "sha256": "aeabbb17aa9ec8e289f373d25f6d7e9663456e1d89b00e2c0ae91f1120e978b3"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/package-validation.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/package-validation.json",
+      "sha256": "9d4d8aa9dac2f7ac865dc34cbaac25c0faaa64b997b189ff1a5b44342126e764"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/diff-check.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/diff-check.json",
+      "sha256": "90d9a77eaf08533cefcb4a0655490051e2f04adc9164a49690c802fb7a0d40ca"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/scenario-p43.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/scenario-p43.json",
+      "sha256": "5c2d5fa26734c7b11f28d53b86aeb853d19ef9eff4f1e7534c8948e4b00e3ef9"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/quick-validate.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/quick-validate.json",
+      "sha256": "3fefb083b063c1ccad5e6ec89164d331ab1759451d7f2efbf5b690c6bdb40e7f"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/api-contract.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/api-contract.md",
+      "sha256": "e0e7c3082da7f91fe8059a19194f9aa0b30256272e98bb5c7518091b738268ff"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/notes.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/notes.py",
+      "sha256": "43864984963188d7f605293c21ba2d362f52197831b504b8e7b49c56dd8a115a"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/request.txt",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/request.txt",
+      "sha256": "687f8a9e4047a72f0c32e1eab9de7b1d4d91fa109a455d4669232e3f27180381"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/test_notes.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/test_notes.py",
+      "sha256": "ea8e45c77be96f149d0a386155241a7fcbfa1b7529a4c16d722c0dfa8b18cfb1"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/state-input.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/state-input.json",
+      "sha256": "a8e3ebb93282ed3f52f80245a07cbb488bcfca527635124d0cbf86a8f8a7f7cb"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/state-bound.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/state-bound.json",
+      "sha256": "3a9548faba41c7d90fb67dafc37e1c5d61f7b7838ace86a4d05216f9ef6ccbf4"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/state-next.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/state-next.json",
+      "sha256": "659c969a35ad79a176088e547fda7ae86b46790fcf008af51aa5aac2d2ca0ec3"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/coder-current-task.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/coder-current-task.md",
+      "sha256": "f87ea43885203514805cd3eb866b575fa4947489b6a4d9de48eef28a7a1bd890"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/project-progress.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/project-progress.md",
+      "sha256": "ba9ef2b5cd1ef7fa155297df5f098552c2407b727c0c763c93a04b8019a0860b"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/gates.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/gates.md",
+      "sha256": "b90915f13a17ebfd6c4420d8122b3495184f48a169bf01bd48a68c726bf2449b"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/handoff.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/handoff.md",
+      "sha256": "e0b4de7f8301046d9431e365669fbdca668ca7a61b8b7cb7adb84fba41c2ecb4"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/task-state.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/task-state.md",
+      "sha256": "ebe9afca8822005d0f5f048f73fe68cfddeb35bb622dccbbe20a59fa4575e364"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/context-summary.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/context-summary.md",
+      "sha256": "fb9a954abf6a322d1fe99a5aeacf6abc2ee4fea5f24626c0423bbceb0fec54ae"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/state-bootstrap-prose/coder-current-task.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/state-bootstrap-prose/coder-current-task.md",
+      "sha256": "cbce6d524df1052ad3b40d7696dc7a5f75700883acef292be03b99feeb80fe29"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/state-bootstrap-prose/project-progress.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/state-bootstrap-prose/project-progress.md",
+      "sha256": "c4e9c21d7cb12e6bfc25896fa8e68182cff4e6ba9b14e1dc90ca89454cc46825"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/state-bootstrap-prose/gates.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/state-bootstrap-prose/gates.md",
+      "sha256": "be8a56cdb62c78423f631a1d1d290db009affb2be5b193e1e02b481c63b3151b"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/records/BUG-001-operations.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/records/BUG-001-operations.md",
+      "sha256": "669b6148d89369b19da6aa9ce3da5eef9178a880f9c9deb26a93a5d24be1e160"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/records/BUG-001-execution-record.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/records/BUG-001-execution-record.md",
+      "sha256": "40a19a57c1308d125dc2bd4857e16d29c0aaef7728552b84d3f6f7ebb09ef121"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/records/BUG-001-state-checks.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/records/BUG-001-state-checks.md",
+      "sha256": "3ced2b172ea42ef23b14dd0028cddd1e353458dd1de087ff8aa5ec9f708c42e0"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/analysis/BUG-001.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/analysis/BUG-001.md",
+      "sha256": "16dff2698d74c7e205f5ead6e448541d7fa087daec730822a1bb5452cafe55f4"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/analysis/BUG-001-target-r1.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/analysis/BUG-001-target-r1.md",
+      "sha256": "46cf2dd8df46c20db03ec11898bb27eef067dafbac502f770c1e1aa1f75947c3"
+    },
+    {
+      "original": "/private/tmp/supercoder-bug-target-20261016/forward-repo/.coder/20261016-notes-whitespace/validation/BUG-001-baseline.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/forward-repo/.coder/20261016-notes-whitespace/validation/BUG-001-baseline.md",
+      "sha256": "49710d69acdda13a12591ba048c11369e088e033c21ce6312239d69bd37f1c1f"
+    },
+    {
+      "original": "/private/tmp/bug-target-review-probes-v1/review_boundary_probe.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-bug-target/independent-probe/review_boundary_probe.py",
+      "sha256": "712fdab3e4c7785fcc8ff51408fc98c5714984ddda9866f09bdd16178ecdf3fe"
+    }
+  ],
+  "frozen_candidates_unchanged": true,
+  "review_agents": {
+    "initial": "/root/bug_target_review_v1",
+    "closeout": "/root/bug_target_review_closeout",
+    "context_mode": "fork_none"
+  },
+  "forward_agent": "/root/bug_target_forward",
+  "scope": "94 deterministic tests plus one GOAL_RESULT pre-confirmation forward case and two isolated code/protocol reviews; not full P43 or cross-runtime certification"
+}

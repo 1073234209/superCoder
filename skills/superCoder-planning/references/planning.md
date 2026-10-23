@@ -6,7 +6,7 @@
 
 先读取 `../../superCoder/references/shared/advancement-mode.md` 并记录推进模式、来源、确认边界和目标授权。下文“计划确认”包含该协议允许的人工确认或 GOAL_RESULT 下的自动方案检查；仅请求计划时不得自动进入实施。
 
-STANDARD / CONTROLLED 按阶段维护 analysis、plan、执行契约、current-task、progress、恢复状态与 gates。执行契约通常为 `mrs/<mr-id>.md`；满足 artifact-model 全部条件的单 BUG MR 使用 `SINGLE_MR_PLAN`，由已确认 Plan 内联承担执行契约，不再生成等价 MR。计划确认前不得生成或激活任何执行契约。
+STANDARD / CONTROLLED 按阶段维护 analysis、plan、执行契约、current-task、progress、恢复状态与 gates。新建项目目录是 `YYYYMMDD-<base-name>`，日期在最前；带日期的新文件名同样如此。执行契约通常为 `mrs/<mr-id>.md`；满足 artifact-model 全部条件的单 BUG MR 使用 `SINGLE_MR_PLAN`，由已确认 Plan 内联承担执行契约，不再生成等价 MR。计划确认前不得生成或激活任何执行契约。
 
 ## 分析门禁
 
@@ -24,7 +24,7 @@ Analysis Gate 同时满足才通过：`evidence_scan_status` 完成且覆盖充�
 
 Plan 必须按 solution-design 明确受影响系统的整体架构与变更关系、功能模块职责、数据库/DDL 与 API 输入输出骨架、实际一致性/迁移/兼容约束及 MR 映射；只展开真实变化。跨 MR 公共契约有唯一权威定义和依赖放行条件，局部完整 API/DDL、代码与 Tasks 下沉到 MR。Plan 不是完整 MR 的集合，也不能只列任务清单。
 
-STAGED_CHECK 的计划确认记录人工来源；GOAL_RESULT 在已有实施授权、Analysis Gate 和方案 CP2 检查通过后记录 `plan_confirmation: AUTO_CHECKED`、`plan_approval_source: automatic_checks` 和 Gate 引用，然后生成执行契约并通过来源/依赖 CP3、启动 CP4。计划标明完整任务/MR 的确认边界，不能用 `continuous_project` 替代推进模式选择。
+STAGED_CHECK 的计划确认记录人工来源；GOAL_RESULT 在已有实施授权、Analysis Gate 和方案 CP2 检查通过后记录 `plan_confirmation: AUTO_CHECKED`、`plan_approval_source: automatic_checks` 和 Gate 引用，然后生成执行契约并通过来源/依赖 CP3、启动 CP4。BUG、回归、hotfix 和事故除外：修复方案必须显式确认并绑定 `fix_plan`，不能用 `AUTO_CHECKED` 进入编码。计划标明完整任务/MR 的确认边界，不能用 `continuous_project` 替代推进模式选择。
 
 每个 MR 执行契约必须明确执行输入和交付输出。输入覆盖前置状态、代码/符号、数据、配置、外部能力及其可依赖条件；输出覆盖代码、接口、数据、配置、测试、migration 或文档产物及可观察完成判据，并明确不属于本 MR 的输出。不得用“相关代码”“完成适配”“按需修改”等概括语替代可执行契约。
 
@@ -46,8 +46,12 @@ MR 内使用 Tasks 承载实施程序。MR 是最小交付单元，Task 是 MR �
 
 ## Checkpoint
 
+规划验证范围、判断 Task 覆盖或准备送审时读取 `../../superCoder/references/shared/delivery-evidence.md`。在现有 MR/validation 中将不变量映射到实际入口、场景、证据层级和断言；设计安排下游验证，实施消费必需项。不要为这张映射复制生成新 Plan 或新 Gate。
+
 CP2 检查 analysis/plan 的证据与完整性；CP3 检查 analysis → plan → 执行契约映射，并判断 `SINGLE_MR_PLAN` 是否满足五项条件；CP4 检查活动执行契约的输入输出和 Task 覆盖是否闭合，当前 Task 的实现定义是否足以直接执行，路径/符号与依赖是否真实、并行条件是否无冲突、自主决策是否未越界，以及注释计划、验证与停止条件。普通结论统一写入 `gates.md`。
 
 BUG、事故、hotfix 必须组合根因协议，根因矩阵保存在 analysis，修复映射保存在 plan；单 BUG MR 可由 Plan 承担 fix MR 契约，多 MR 或不满足例外条件时生成独立 fix MR。启用 Knowledge Trace 时保持 `Analysis → CP2-A → DISCOVERED provisional Card → CP2-K → Plan → CP3`；CP2-A 不得依赖尚不存在的 Card。计划/执行契约项记录 `claim_refs`、`expected_change_refs`、`module_refs`、`risk_refs` 和 `source_digest`。
+
+BUG 的 Plan/MR/Task 必须引用唯一目标快照的 ID/revision/目标项，不重定义预期，并只覆盖当轮已确认的入口。人工目标确认与修复方案确认分开核对，可合并一次展示/回答；未确认目标或未确认方案时可完成无歧义分析与方案起草，禁止启动产品修复。入口未列全或仅有方法名推断时不得送确认。目标、方案或非目标变化按 BUG 协议重对齐。GOAL_RESULT 的 AUTO_CHECKED 不能替代人工目标确认，也不能替代 BUG 修复方案确认。
 
 只有 analysis、Plan、活动执行契约、状态/恢复产物和 `gates.md` 已按当前阶段生成并一致，才能声明规划阶段完成。

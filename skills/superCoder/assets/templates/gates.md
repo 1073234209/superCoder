@@ -11,6 +11,8 @@
 
 ## 当前摘要
 
+只展示当前 epoch 的决策、Blocker 与允许动作，覆盖更新；旧摘要移入明确历史区。历史 Gate 保留，恢复文件不复制本表或追加 Gate 流水。正文分工见 `../../references/shared/recovery-layout.md`。
+
 | stage_epoch | 当前阶段 | 活动 MR | advancement_mode / confirmation_unit | execution_wait_state | last_gate_id | blocker_count | allowed_actions |
 |---|---|---|---|---|---|---|---|
 |  |  |  |  |  |  |  |  |
@@ -36,6 +38,7 @@
 | 当前 MR / 任务切片 |  |
 | 当前状态 | PENDING / READY / RUNNING / BLOCKED / VERIFYING / ACCEPTED / MERGED |
 | 本轮唯一目标 |  |
+| BUG 目标及人工确认（适用时） | 目标 ID/revision/digest、Decision/answer_ref；PENDING / CONFIRMED / STALE，禁止自动替代 |
 | 恢复 / 交接场景 | 新任务 / 跨模型恢复 / 跨轮次继续 / 上下文压缩后恢复 |
 | 执行模式 | 单 MR 执行 / 连续项目执行 |
 | 推进模式 / 来源 | STAGED_CHECK（默认）/ GOAL_RESULT；user / ledger / config / default |
@@ -314,6 +317,7 @@
 | 当前状态 |  |
 | 推进模式 / 确认边界 | STAGED_CHECK / GOAL_RESULT；mr / task |
 | 实际 diff review | PASS / FAIL；review 范围/revision/证据引用 |
+| 目标整体 Vibe Coding review（最终完成时） | 报告 path/revision、累计候选摘要、finding 修复/验证/回审引用，open_blocker_count/open_required_fix_count 均为 0 |
 | 是否完成全部验收 | 是 / 否 |
 | 项目进度总览卡片是否已更新 | 是 / 否 |
 | Checkpoint 状态是否已更新 | 是 / 否 |

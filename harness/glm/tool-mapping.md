@@ -10,7 +10,7 @@ This adapter template describes how a GLM-backed coding harness should expose ge
 | Modify product code | Apply scoped product edits after planning, ledger, and path gates pass. |
 | Run verification | Run bounded commands or request operator-run evidence, then record it. |
 | Search code | Use bounded repository search. |
-| Review | Keep ordinary review separate from explicit superCoder review. |
+| Review | Keep ordinary standalone review separate; route explicit superCoder review and automatic requirement delivery review through `superCoder-review`, with report and authorized fix closure. |
 | Finish | Require `superCoder-verification` before done/fixed/accepted claims. |
 
 ## Adapter Rules

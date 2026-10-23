@@ -1,0 +1,15 @@
+Time: 2026-10-16T07:34:06.634899+00:00
+Command: ['python3', '-B', '-m', 'unittest', 'discover', '-v', '-p', 'test_*.py']
+Exit: 0
+test_blank (test_greeting.GreetingTests.test_blank) ... ok
+test_name (test_greeting.GreetingTests.test_name) ... ok
+test_blank (test_tags.TagTests.test_blank) ... ok
+test_case_and_whitespace (test_tags.TagTests.test_case_and_whitespace) ... ok
+test_empty_string (test_tags.TagTests.test_empty_string) ... ok
+test_other_text (test_tags.TagTests.test_other_text) ... ok
+test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

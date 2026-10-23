@@ -10,7 +10,7 @@ This adapter template describes how a DeepSeek-backed coding harness should expo
 | Modify product code | Use scoped edit tools only after pre-edit guard passes. |
 | Run verification | Execute or request bounded validation commands and capture output. |
 | Search code | Provide bounded repository search. |
-| Review | Use native review for ordinary review; route explicit superCoder review separately. |
+| Review | Use native review for ordinary standalone review; route explicit superCoder review and automatic requirement delivery review through `superCoder-review`, with report and authorized fix closure. |
 | Finish | Run `superCoder-verification` before final completion claims. |
 
 ## Adapter Rules

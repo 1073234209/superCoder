@@ -21,6 +21,12 @@
 - 实际 diff/范围：
 - review 结论、问题与修复：
 
+## Vibe Coding Code Review
+- 目标整体范围、scope_paths 与当前候选：
+- 实际 engine/reviewer、已检查与未覆盖项：
+- findings、关闭条件及修复/验证/复核引用：
+- 当前结论、open_blocker_count / open_required_fix_count、剩余项：
+
 ## 验证
 - 当前代码 digest：
 - 实际命令、输出证据、结果：

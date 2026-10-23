@@ -10,6 +10,9 @@
 4. 操作、执行总结、验证、偏差继续按领域分文件，不写入通用 `evidence.md`。
 5. 空 review、空 deviation、空目录和没有实际内容的占位产物不创建。
 6. 聊天、IDE TODO 和 harness plan 不是恢复状态源。
+7. 新建项目目录和带日期的产物文件名以 `YYYYMMDD-` 开头。日期在末尾或类型前缀之后的新名称无效。固定账本文件名不含日期；已有目录不因日期位置改名。
+
+STANDARD / CONTROLLED 维护六份状态/恢复正文时读取 `recovery-layout.md`：当前摘要覆盖更新、历史单处留存、职责通过引用分工，不把每轮流水复制到六份文件。创建/修复送审证据时按 `delivery-evidence.md` 消费实际运行路径与场景，不以产物数量代替闭合。
 
 ## 保留的开发流程产物
 
@@ -38,7 +41,7 @@ LIGHT 的输入、分析/方案、执行范围、状态、review、新鲜验证�
   records/<mr-id>-execution-record.md
   validation/<task-or-mr-id>-validation.md
   deviations/<deviation-id>.md                 # 仅发生真实偏差时
-  reviews/<review-id>.md                       # 仅正式/显式或复杂 findings
+  reviews/<review-id>.md                       # 含目标交付前正式 Vibe Coding 报告
   decisions/<decision-id>.md                   # 仅真实人工 Decision
   requirement-delivery-summary.md              # 需求整体完成时
 ```
@@ -106,5 +109,6 @@ Plan 保留受影响系统的整体架构、模块职责、变更关系、数据
 
 - 普通 Checkpoint 结论写入 `gates.md`，不创建 `reviews/cp*-pass.md`。
 - 复杂 findings、显式 superCoder review、角色分离或正式发布裁决保留独立 `reviews/*.md`，并由 `gates.md` 引用。
+- 需求整体交付前的 Vibe Coding review 是正式审查，STANDARD / CONTROLLED 必须落盘有实际内容的报告，即使无 findings；LIGHT 在 light-task.md 独立小节记录。规则见 `skills/superCoder-review/references/vibe-coding-review.md`，模板见 `../../assets/templates/delivery-review.md`，不受“普通 CP PASS 不建文件”裁剪。
 - 只有发生实际计划、范围或验证偏差时创建 `deviations/*.md`。
 - 既有 `checkpoint-status.md` 可继续只读；下一次状态推进前把当前结论和历史引用迁入 `gates.md`，保留旧文件作为历史证据并停止双写。其他开发流程产物不是 legacy，不迁移到 `delivery.md` / `evidence.md`。

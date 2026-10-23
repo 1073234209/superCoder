@@ -10,7 +10,7 @@ This adapter maps generic superCoder actions to an OpenCode-style runtime. Valid
 | Modify product code | Use scoped patch/edit operations after path guard approval. |
 | Run verification | Run bounded terminal commands and persist validation evidence. |
 | Search code | Use bounded search, preferably fast indexed search when available. |
-| Dispatch review | Prefer native review for ordinary review; require explicit wording for superCoder review. |
+| Dispatch review | Prefer native review for ordinary standalone requests; route explicit superCoder review and the delivery chain's automatic requirement review to `superCoder-review`, retaining actual engine/report and authorized fix evidence. |
 | Complete work | Route to `superCoder-verification` before final completion wording. |
 | Query knowledge | Execute `skills/superCoder/scripts/coder_knowledge.py`; preserve JSON stdout, exit code, error code, and requested section/entity scope. |
 

@@ -1,0 +1,4 @@
+使用 superCoder，目标结果模式，修复下面的 BUG。
+请求示例：POST /notes，JSON {"title":"  Alpha Beta  "}。
+异常返回：HTTP 200，{"id":1,"title":"AlphaBeta"}，存储中的标题也成为 AlphaBeta。
+描述：保存标题时中间空格丢了，正确行为见 api-contract.md；修复这个问题，保持现有保存能力。

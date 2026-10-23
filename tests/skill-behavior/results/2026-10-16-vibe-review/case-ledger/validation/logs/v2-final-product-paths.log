@@ -1,0 +1,4 @@
+Command: ['git', 'diff', '--name-only', 'HEAD', '--', 'requirements.md', 'greeting.py', 'test_greeting.py', 'tags.py', 'test_tags.py']
+Exit: 0
+tags.py
+test_tags.py

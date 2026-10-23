@@ -31,6 +31,7 @@ description: 当 superCoder 任务需要 CP0-CP5 判断、正式产物复核、�
 - 复核证据扫描覆盖、问题来源、显式回答归因和重新分析状态转换。
 - 复核语义维度是否逐项闭合，以及负向约束是否有用户输入、权威证据或人工 Decision 来源。
 - 保持 Reviewer 输出和 Fixer 输出分离。
+- 正式代码/方案 Review 使用新建隔离 subAgent，不继承 Generator/Fixer 对话；只提供必要上游、待审候选和证据，回审重新派发。实际派发/返回可核，无独立 Review 不用同 Agent 切角色代替。格式/状态脚本校验仍可直接运行，但不冒充 Review 结论。
 - 在 CP5 交付批准前要求 ledger-audit 结论。
 - 使用统一决策契约组合 Review findings、Ledger Audit facts 和 Checkpoint 门禁。
 - 普通 Checkpoint 结论统一写入 `gates.md`；无独立追踪价值时不创建 review 文件，且不得替代被审开发产物。

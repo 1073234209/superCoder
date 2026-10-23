@@ -1,0 +1,10 @@
+Time: 2026-10-16T07:26:40.283760+00:00
+Command: ['python3', '-B', '-m', 'unittest', '-v', 'test_tags.TagTests.test_preserves_internal_whitespace', 'test_tags.TagTests.test_empty_string']
+Exit: 0
+test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) ... ok
+test_empty_string (test_tags.TagTests.test_empty_string) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

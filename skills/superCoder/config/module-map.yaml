@@ -7,11 +7,18 @@ modules:
     routed_by_skill: true
     files:
       - "skills/superCoder/SKILL.md"
+      - "skills/using-superCoder/SKILL.md"
+      - "hooks/session-start"
+      - "hooks/strip-protocol-read-limit.py"
+      - "hooks/hooks-cursor.json"
       - "skills/superCoder/agents/openai.yaml"
       - "skills/superCoder/scripts/validate_package.py"
       - "skills/superCoder/scripts/validate_trace_contract.py"
       - "skills/superCoder/scripts/coder_knowledge.py"
       - "skills/superCoder/scripts/coder_state.py"
+      - "skills/superCoder/scripts/coder_recovery.py"
+      - "skills/superCoder/references/shared/recovery-layout.md"
+      - "skills/superCoder/references/shared/delivery-evidence.md"
       - "skills/superCoder/scripts/knowledge/__init__.py"
       - "skills/superCoder/scripts/knowledge/core.py"
       - "skills/superCoder/scripts/knowledge/index.py"
@@ -70,6 +77,7 @@ modules:
     files:
       - "skills/superCoder-bug-root-cause/SKILL.md"
       - "skills/superCoder-bug-root-cause/references/bug-root-cause.md"
+      - "skills/superCoder/assets/templates/bug-target.md"
       - "skills/superCoder-planning/references/planning.md"
       - "skills/superCoder-execution/references/execution.md"
       - "skills/superCoder-execution/references/light-execution.md"
@@ -80,6 +88,8 @@ modules:
     files:
       - "skills/superCoder-review/SKILL.md"
       - "skills/superCoder-review/references/review.md"
+      - "skills/superCoder-review/references/vibe-coding-review.md"
+      - "skills/superCoder/assets/templates/delivery-review.md"
       - "skills/superCoder/references/shared/decision-contract.md"
       - "skills/superCoder-checkpoint/references/checkpoint.md"
       - "skills/superCoder-checkpoint/references/document-review-checklist.md"
@@ -176,6 +186,7 @@ modules:
     routed_by_skill: false
     files:
       - "skills/superCoder/assets/templates/gates.md"
+      - "skills/superCoder/assets/templates/bug-target.md"
       - "skills/superCoder/assets/templates/index.md"
       - "skills/superCoder/assets/templates/implementation-plan.md"
       - "skills/superCoder/assets/templates/progress-overview.md"
@@ -229,6 +240,7 @@ modules:
       - "harness/ops-agent/tool-mapping.md"
       - "harness/deepseek/tool-mapping.md"
       - "harness/glm/tool-mapping.md"
+      - "harness/cursor-grok/tool-mapping.md"
 
   - id: behavior_tests
     routed_by_skill: false
@@ -275,6 +287,13 @@ modules:
       - "tests/skill-behavior/p38-goal-result-auto-execution.md"
       - "tests/skill-behavior/p39-state-automation.md"
       - "tests/skill-behavior/p40-development-input-and-solution-design.md"
+      - "tests/skill-behavior/p42-vibe-coding-delivery-review.md"
+      - "tests/skill-behavior/p43-bug-target-confirmation.md"
+      - "tests/skill-behavior/p44-cursor-grok-context-load.md"
+      - "tests/skill-behavior/runner/test_bug_target.py"
+      - "tests/skill-behavior/runner/test_delivery_review.py"
+      - "tests/skill-behavior/p41-recovery-consolidation.md"
+      - "tests/skill-behavior/runner/test_recovery_cli.py"
       - "tests/skill-behavior/results/2026-10-12-p37-p38-advancement-modes.md"
       - "tests/skill-behavior/results/2026-10-12-optimization.md"
       - "tests/skill-behavior/results/2026-10-12-forward/staged-report.md"
@@ -298,6 +317,7 @@ modules:
       - "tests/skill-behavior/runner/test_operation_lineage.py"
       - "tests/skill-behavior/runner/test_completion_materialization.py"
       - "tests/skill-behavior/runner/test_state_cli.py"
+      - "tests/skill-behavior/runner/test_cursor_hook.py"
       - "tests/skill-behavior/runner/prepare_forward_fixtures.py"
       - "tests/skill-behavior/runner/grade_forward_fixtures.py"
       - "tests/skill-behavior/runner/test_forward_grader.py"

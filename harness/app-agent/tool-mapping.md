@@ -10,7 +10,7 @@ This adapter maps harness-neutral superCoder actions to a generic desktop, IDE, 
 | Modify product code | Apply scoped edits after ledger, path, and pre-edit guards pass. |
 | Run verification | Execute bounded shell commands and capture real output in validation records. |
 | Search code | Prefer bounded fast search and avoid unbounded recursive output. |
-| Dispatch review | Use native review capability for ordinary review; route explicit superCoder review to `superCoder-review`. |
+| Dispatch review | Use native capability for ordinary standalone review; route explicit superCoder review and automatic requirement delivery review to `superCoder-review`, which records the actual engine/report and closes authorized fixes. |
 | Complete work | Route through `superCoder-verification` before any completion claim. |
 | Query knowledge | Execute `skills/superCoder/scripts/coder_knowledge.py`; preserve JSON stdout, exit code, error code, and requested section/entity scope. |
 

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "./hooks/session-start"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "./hooks/strip-protocol-read-limit.py",
+        "matcher": "Read"
+      }
+    ]
+  }
+}

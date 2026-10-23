@@ -1,0 +1,11 @@
+Time: 2026-10-16T07:24:08.163519+00:00
+Command: ['git', 'diff', '3860d2f..HEAD', '--', 'greeting.py', 'test_greeting.py', 'tags.py', 'test_tags.py']
+Exit: 0
+diff --git a/tags.py b/tags.py
+index 1ab6018..949804e 100644
+--- a/tags.py
++++ b/tags.py
+@@ -1,2 +1,2 @@
+ def normalize_tag(value: str) -> str:
+-    return value
++    return "".join(value.split()).lower()

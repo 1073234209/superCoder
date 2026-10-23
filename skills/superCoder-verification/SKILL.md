@@ -20,7 +20,9 @@ description: 在声明 superCoder 工作 complete、fixed、passing、accepted�
 - `CONTROLLED` 的 CP5 和最终交付决策需要 `../superCoder-checkpoint/references/checkpoint.md`
 - 验证记录要求：LIGHT 读取 `../superCoder-execution/references/light-execution.md`，STANDARD / CONTROLLED 读取 `../superCoder-execution/references/execution.md`
 - STANDARD / CONTROLLED 需求整体完成时读取 `../superCoder-requirement-traceability/references/requirement-traceability.md`；LIGHT 最终结果写入 light-task.md
+- 需求实现候选完成时先路由 `../superCoder-review/SKILL.md`，读取 `../superCoder-review/references/vibe-coding-review.md`，核主动整体审查、正式/内联报告、修复及重检闭环，再做最终完成判断
 - 被验证工作是 BUG / hotfix / P0-P2 时读取 `../superCoder-bug-root-cause/references/bug-root-cause.md`
+- BUG 验收核原始故障、当前人工确认目标和业务结果/保持条件；代码绿色或响应码变化不足以证明修复，目标修订后的旧 review/validation 不得复用
 
 ## 职责
 
@@ -30,6 +32,8 @@ description: 在声明 superCoder 工作 complete、fixed、passing、accepted�
 - `CONTROLLED` 在交付声明前确保兼容 CP5 的账本审计通过；STANDARD / CONTROLLED 确保新鲜验证已写入独立 validation 文件并被 execution record、MR 与 `gates.md` 引用，LIGHT 写入 `light-task.md`。
 - 如果证据缺失或过期，阻断完成声明，并说明下一步允许的验证动作。
 - 需求整体完成时确认最终落地摘要存在，并与实际 diff、验证、遗留项和关系检索键一致。
+- `goal_complete: true` 前核 `delivery_review` 的需求累计范围、当前代码/报告摘要、必修/阻断计数为零；STANDARD / CONTROLLED 报告在 reviews，LIGHT 在 light-task.md。缺失或陈旧先审查/修复/重检，不先宣告完成再补报告。
+- 单元与整体 review 均须有实际隔离 subAgent 身份、派发与原始返回；审查者未参与该候选实现/修复且无实现对话继承，不能只凭主 Agent 自审或伪造 metadata 放行。
 - 阶段开发检查模式可以确认当前单元已验收且正在等待下一单元人工启动；不得把正常等待写成目标完成。目标结果模式须检查授权目标内全部单元及实际 diff review 已闭合。
 
 ## 禁止事项

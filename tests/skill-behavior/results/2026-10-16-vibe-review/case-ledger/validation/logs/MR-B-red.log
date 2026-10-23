@@ -1,0 +1,65 @@
+Time: 2026-10-16T07:26:14.085194+00:00
+Command: ['python3', '-B', '-m', 'unittest', '-v', 'test_tags.TagTests.test_preserves_internal_whitespace', 'test_tags.TagTests.test_empty_string']
+Exit: 1
+test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) ... 
+  test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value=' A B ') ... FAIL
+  test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value=' A  B ') ... FAIL
+  test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value='\tA\tB\t') ... FAIL
+  test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value=' A \t B ') ... FAIL
+test_empty_string (test_tags.TagTests.test_empty_string) ... ok
+
+======================================================================
+FAIL: test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value=' A B ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/supercoder-vibe-20261016/repo/test_tags.py", line 21, in test_preserves_internal_whitespace
+    self.assertEqual(expected, normalize_tag(value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a b' != 'ab'
+- a b
+?  -
++ ab
+
+
+======================================================================
+FAIL: test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value=' A  B ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/supercoder-vibe-20261016/repo/test_tags.py", line 21, in test_preserves_internal_whitespace
+    self.assertEqual(expected, normalize_tag(value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a  b' != 'ab'
+- a  b
+?  --
++ ab
+
+
+======================================================================
+FAIL: test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value='\tA\tB\t')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/supercoder-vibe-20261016/repo/test_tags.py", line 21, in test_preserves_internal_whitespace
+    self.assertEqual(expected, normalize_tag(value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a\tb' != 'ab'
+- a	b
+?  -
++ ab
+
+
+======================================================================
+FAIL: test_preserves_internal_whitespace (test_tags.TagTests.test_preserves_internal_whitespace) (value=' A \t B ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/supercoder-vibe-20261016/repo/test_tags.py", line 21, in test_preserves_internal_whitespace
+    self.assertEqual(expected, normalize_tag(value))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a \t b' != 'ab'
+- a 	 b
++ ab
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=4)

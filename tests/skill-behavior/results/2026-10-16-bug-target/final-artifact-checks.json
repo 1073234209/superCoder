@@ -1,0 +1,28 @@
+{
+  "report_links_exist": true,
+  "archive_hashes_match": true,
+  "current_candidate_matches_v4": true,
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "skills/superCoder/scripts/validate_package.py",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "package validation: PASS (0 issues)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

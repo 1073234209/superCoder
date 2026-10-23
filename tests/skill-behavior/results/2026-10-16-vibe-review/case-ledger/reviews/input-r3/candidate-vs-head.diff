@@ -1,0 +1,31 @@
+diff --git a/tags.py b/tags.py
+index 949804e..e5344b1 100644
+--- a/tags.py
++++ b/tags.py
+@@ -1,2 +1,3 @@
+ def normalize_tag(value: str) -> str:
+-    return "".join(value.split()).lower()
++    # 内部空白属于标签内容，只规范化边缘和大小写。
++    return value.strip().lower()
+diff --git a/test_tags.py b/test_tags.py
+index 8ef0b0f..0a665d4 100644
+--- a/test_tags.py
++++ b/test_tags.py
+@@ -8,3 +8,17 @@ class TagTests(unittest.TestCase):
+         self.assertEqual("", normalize_tag("  "))
+     def test_other_text(self):
+         self.assertEqual("标签-a", normalize_tag(" 标签-A "))
++
++    def test_preserves_internal_whitespace(self):
++        cases = [
++            (" A B ", "a b"),
++            (" A  B ", "a  b"),
++            ("\tA\tB\t", "a\tb"),
++            (" A \t B ", "a \t b"),
++        ]
++        for value, expected in cases:
++            with self.subTest(value=value):
++                self.assertEqual(expected, normalize_tag(value))
++
++    def test_empty_string(self):
++        self.assertEqual("", normalize_tag(""))

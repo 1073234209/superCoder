@@ -72,6 +72,15 @@ class StateCliTests(unittest.TestCase):
                 path = "light-task.md"
             state[key] = {"path": path, "result": result, "code_digest": code,
                           "evidence_digest": state_cli.evidence_digest(self.project / path), "command": "python3 app.py"}
+        state["review"]["reviewer"] = {"kind": "subagent", "agent_id": "fixture-reviewer", "implementer_id": "fixture-implementer",
+                                       "context_mode": "fork_none", "dispatch_ref": "fixture:isolated-review-result"}
+        path = "light-task.md" if inline else "reviews/a.md"
+        state["delivery_review"] = {"profile": "VIBE_CODING", "scope": "requirement", "scope_paths": list(state["code_paths"]),
+                                    "path": path, "result": "PASS", "code_digest": code,
+                                    "evidence_digest": state_cli.evidence_digest(self.project / path),
+                                    "reviewer": {"kind": "subagent", "agent_id": "fixture-reviewer", "implementer_id": "fixture-implementer",
+                                                 "context_mode": "fork_none", "dispatch_ref": "fixture:isolated-review-result"},
+                                    "open_blocker_count": 0, "open_required_fix_count": 0}
         return state
 
     def replace_state(self, state):
@@ -88,6 +97,35 @@ class StateCliTests(unittest.TestCase):
         state["next_unit"] = {"unit_id": "MR-B", "contract_revision": 2, "contract_path": "mrs/b.md", "cp4": "PASS", "dependency_evidence": []}
         self.replace_state(state)
         return state
+
+    def test_goal_result_feature_can_edit_after_automatic_plan_check(self):
+        state = sample_state(mode="GOAL_RESULT")
+        state["task_kind"] = "FEATURE"
+        state["plan_confirmation"] = "AUTO_CHECKED"
+        state["plan_approval_source"] = "automatic_checks"
+        self.init(state)
+        self.assertEqual(0, self.cli("check", "--action", "edit", "--path", "app.py")[0])
+
+    def test_init_rejects_project_id_with_date_at_the_end(self):
+        state = sample_state()
+        state["development_project_id"] = "af-process-name-uniqueness-20261020"
+        proc = subprocess.run([sys.executable, "-B", str(CLI), "init", "--repo", str(self.repo),
+                               "--project-id", state["development_project_id"], "--input", self.input(state)],
+                              text=True, capture_output=True)
+        body = json.loads(proc.stdout)
+        self.assertEqual(1, proc.returncode)
+        self.assertEqual("PROJECT_ID_DATE_ORDER", body["issues"][0]["code"])
+        self.assertFalse((self.repo / ".coder" / state["development_project_id"]).exists())
+
+    def test_init_accepts_project_id_with_date_first_and_existing_undated_id(self):
+        dated = sample_state()
+        dated["development_project_id"] = "20261020-af-process-name-uniqueness"
+        proc = subprocess.run([sys.executable, "-B", str(CLI), "init", "--repo", str(self.repo),
+                               "--project-id", dated["development_project_id"], "--input", self.input(dated)],
+                              text=True, capture_output=True)
+        self.assertEqual(0, proc.returncode, proc.stdout)
+        self.init(sample_state())
+        self.assertEqual(0, self.cli("check", "--action", "read")[0])
 
     def test_inline_plan_edit_does_not_require_duplicate_mr(self):
         self.init(sample_state())
@@ -238,6 +276,7 @@ class StateCliTests(unittest.TestCase):
         self.init(state)
         self.bind(state)
         state["goal_complete"] = True
+        state["stage"] = "ACCEPTED"
         self.replace_state(state)
         self.assertEqual("DELIVERY_SUMMARY_MISSING", self.cli("check", "--action", "complete")[1]["issues"][0]["code"])
         (self.project / "gates.md").write_text("legacy status: ACCEPTED\n")

@@ -38,13 +38,15 @@ BRD -> PRD -> ADD -> LLD -> DBD -> MR 拆分 -> 分阶段实施 -> 回归 -> 验
 3. `.coder-config.yaml` 中的 `project.name`
 4. 当前仓库目录名
 
-将基础名称规范化为小写短横线命名后，将项目创建日的本地日期放在最前，格式为 `YYYYMMDD`：
+将基础名称规范化为小写短横线命名后，把项目创建日的本地日期放在最前，格式为 `YYYYMMDD`：
 
 ```text
 <YYYYMMDD>-<base-name>
 ```
 
-例如在 2026-07-13 创建 Python 迁移项目时，生成 `20260713-python-migration`。若候选名称已以 `YYYYMMDD-` 开头，不得重复追加日期。日期取首次创建 `.coder/<development_project_id>/` 时执行环境的本地日期；同一项目后续跨日恢复、规划、执行和验证必须继续使用原 ID，不得按当天日期改名。
+例如在 2026-07-13 创建 Python 迁移项目时，生成 `20260713-python-migration`。禁止 `python-migration-20260713` 这类把日期放在末尾或中间的新 ID。若候选名称已以 `YYYYMMDD-` 开头，不得再追加日期。日期取首次创建该项目目录时的本地日期；同一项目后续跨日恢复、规划、执行和验证必须继续使用原 ID，不得按当天日期改名。
+
+新建且文件名里包含日期的产物，日期同样是第一段，例如 `reviews/20260713-cp4-mr-a-review.md`、`decisions/20260713-d-bug-001.md`。禁止 `REVIEW-20260713-...` 或 `...-20260713.md`。`gates.md`、`handoff.md`、`coder-current-task.md` 等固定账本文件名不含日期，保持原名。稳定业务 ID（如 `BUG-001`）本身可以不含日期。
 
 已有 `.coder/` 项目或当前任务 / MR 契约已明确指向现存产物时，其 `development_project_id` 是恢复标识，必须原样沿用。不得为了补日期而重命名既有目录；需要迁移旧 ID 时必须作为独立迁移任务处理。
 
@@ -186,8 +188,9 @@ ANALYZING -> BLOCKED_HUMAN_CONFIRMATION -> HUMAN_INPUT_RECEIVED -> ANALYZING -> 
 | `advancement_mode_source` | 模式来源：user / ledger / config / default |
 | `confirmation_unit` | 人工确认边界：默认 mr，无 MR 时按完整独立任务；显式 task 按计划标明的完整任务，不默认按内部步骤 |
 | `authorization_ref` | 用户授权目标、非目标和实施范围的消息/契约引用 |
-| `plan_confirmation` | 计划确认状态；CONFIRMED 为人工确认，AUTO_CHECKED 为授权目标内自动方案检查 |
-| `plan_approval_source` | 计划确认来源：human / automatic_checks / none |
+| `plan_confirmation` | 计划确认状态；CONFIRMED 为人工确认，AUTO_CHECKED 为非 BUG 任务在授权目标内的自动方案检查。BUG 修复不能用 AUTO_CHECKED 进入编码 |
+| `plan_approval_source` | 计划确认来源：human / automatic_checks / none。BUG 修复方案必须是 human |
+| `fix_plan` | BUG 当前修复方案绑定：方案 ID/revision/path/digest、根因文件引用，以及显式人工确认和 Decision |
 | `execution_wait_state` | NONE 或 WAITING_HUMAN_START；后者为正常下一单元启动等待，不是业务需求阻塞 |
 | `next_unit_approval` | 绑定 unit_id、contract_revision、answer_ref 的一次人工启动确认；启动后消费，不跨单元或 revision 复用 |
 | `manual_confirmation_required` | 是否等待启动人工确认；STAGED_CHECK 完整单元边界默认要求，其他原因按推进协议处理 |

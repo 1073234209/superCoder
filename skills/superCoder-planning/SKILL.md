@@ -36,10 +36,10 @@ description: 当 superCoder 任务要求开发实现分析、实施规划、迁�
 
 ## 职责
 
-- 为用户开发任务建立或更新最小充分的 `.coder/<development_project_id>/` 规划产物。
+- 为用户开发任务建立或更新最小充分的 `.coder/<development_project_id>/` 规划产物。新建项目目录必须是 `YYYYMMDD-<base-name>`，日期在最前；禁止 `<base-name>-YYYYMMDD`。已有目录原样沿用。
 - 保留来源链路：analysis -> implementation plan -> 执行契约 -> task。
 - 支持 spec.md、prd.md 或需求描述作为输入，保留来源并核对现状；在 Plan 明确架构变化、模块职责和跨 MR 契约，不要求补齐产品文档或重复生成 ADD/LLD/DBD。
-- 阶段开发检查模式按推进协议等待计划确认；目标结果模式在已授权实施范围内通过方案 CP2 后自动确认，记录 `AUTO_CHECKED`，生成执行契约后再运行 CP3/CP4，不伪造人工批准。
+- 阶段开发检查模式按推进协议等待计划确认；目标结果模式在已授权实施范围内通过方案 CP2 后自动确认，记录 `AUTO_CHECKED`，生成执行契约后再运行 CP3/CP4，不伪造人工批准。BUG、回归、hotfix 和事故的修复方案不使用自动确认，须显式确认后才能改产品代码。
 - 只基于已通过的分析和计划证据拆分 MR 范围。
 - 将不确定性记录为 blocker 或待确认项，而不是编造事实。
 - 在询问用户前优先扫描任务相关系统证据，并为每个阻塞问题保留 Source Point 或 Evidence Gap。

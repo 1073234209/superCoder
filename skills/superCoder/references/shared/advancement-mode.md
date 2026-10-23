@@ -32,9 +32,9 @@
 
 ## 目标结果模式
 
-- 用户授权目标实施后，Analysis Gate 与方案 CP2 检查通过时，可记录 `plan_approval_source: automatic_checks`、`plan_confirmation: AUTO_CHECKED` 和证据 gate_id，自动生成执行契约；契约生成后再通过来源/依赖 CP3 和启动 CP4 才可执行。不得伪造人工确认，也不得在契约尚未生成时要求完整来源链 CP3 已通过。
+- 用户授权目标实施后，Analysis Gate 与方案 CP2 检查通过时，可记录 `plan_approval_source: automatic_checks`、`plan_confirmation: AUTO_CHECKED` 和证据 gate_id，自动生成执行契约；契约生成后再通过来源/依赖 CP3 和启动 CP4 才可执行。不得伪造人工确认，也不得在契约尚未生成时要求完整来源链 CP3 已通过。BUG、回归、hotfix 和事故不适用本条：修复方案必须显式人工确认后才能改产品代码。
 - 每个单元启动前对齐目标/非目标、Plan revision、输入输出、上游交付物与验证、路径、设计和 Task 依赖。依赖状态、revision 或输出失效时先重新检查，不能只看 DONE 标签。
-- 实施后对实际 diff 做有界代码 review，记录范围、结论和证据。优先使用可用的原生 review；否则使用 `skills/superCoder-review/SKILL.md`。这是已进入 superCoder 交付链的内部质量检查，不改变普通独立 review 请求的路由。
+- 实施后通过 `skills/superCoder-review/SKILL.md` 派发新的隔离 subAgent 对实际 diff 做有界 review，不继承实现对话；原生能力可由审查 subAgent 使用，缺少原生能力时在该 subAgent 内执行技能协议。记录范围、真实派发/返回、结论和证据；这不改变普通独立 review 请求的路由。
 - review 不与实现混为同一个结论；Reviewer 先输出 findings，执行者修复范围内问题，再复核受影响内容。修复后重跑受影响验证，旧 review/validation 不得覆盖新 diff。
 - 当前单元验收通过、账本一致、无未解决 Blocker、下一单元依赖满足且 CP4 通过时，记录 `manual_confirmation_required: false`、`execution_wait_state: NONE`、`can_start_next: true`、`auto_start_next_allowed: true`，自动进入下一单元。范围内、证据充分的等价实现与修复不重复询问。
 - 自动推进到授权目标的全部交付单元完成，完成需求摘要与适用的 Ledger Audit/CP5 后再声明目标完成；单 MR 执行范围不得自动扩大成整个项目。
@@ -42,6 +42,12 @@
 ## 两种模式共用的质量与停止规则
 
 两种模式都保留证据扫描、方案检查、依赖对齐、路径/pre-edit guard、实际 diff review、新鲜验证、账本一致性和适用的 CP 放行。机器检查通过不能代替必须的人工启动确认，人工确认也不能代替质量检查。
+
+BUG / 回归 / hotfix / 事故在首次产品修复前还必须取得已展示目标 ID/revision/摘要的人工确认，以及当前修复方案 ID/revision/digest 的显式人工确认；GOAL_RESULT 自动推进和 `AUTO_CHECKED` 均不免除此要求。确认绑定业务目标、当前方案版本和当轮列出的入口/非目标，不绑定每个实现步骤；同一目标且同一方案版本有效时，内部修复不重复询问。已确认不改的入口被新证据击中时，按范围修订重新确认。目标或方案变化、偏离及例行待确认状态按 `skills/superCoder-bug-root-cause/references/bug-root-cause.md` 处理；可合并为一次展示和一次回答，但不能相互默认替代。
+
+两种模式在需求实现候选完成时都主动调用 superCoder-review 的 `skills/superCoder-review/references/vibe-coding-review.md`，完成整体报告、范围内缺陷修复及新候选重检后再最终验收。这是当前目标的质量闭环，不增加逐 finding 人工确认，也不授权启动其他完整单元、越界修复、合并或部署。
+
+两种模式的 Review/修复回审均为每轮新的独立 subAgent（fork_none），原始上下文最小化且不含实现者推导或预期结论。不能把同一 Agent 切角色称为隔离；无 subAgent 或无真实返回时停止相应验收，不绕过质量门禁。
 
 系统证据无法解决的关键需求决策继续走 `human-confirmation-gate.md`；范围外变更、资源/权限缺失或不可安全恢复的失败按既有协议停止。目标结果模式不推断关键业务答案、不扩大提交/合并/部署等外部动作授权。范围内已授权的动作则自动执行。
 

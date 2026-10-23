@@ -23,6 +23,7 @@ superCoder 将 AI Coding 从 **"自由生成代码"** 升级为 **"可控的软�
 - **Gate 单一账本** — `gates.md` 融合 Gate/Checkpoint 状态；开发分析、计划、MR、执行、验证和恢复产物继续独立保留
 - **阶段门禁** — CP0-CP5 六级检查点，Blocker 阻断所有下游生成
 - **证据优先人工确认** — 分析先扫描代码、配置、Schema、测试与历史决策；只有系统证据无法解决的关键问题才进入 `BLOCKED_HUMAN_CONFIRMATION`，回答后返回分析复核
+- **BUG 修复先溯源再确认方案** — 先把用户操作绑定到真实写入入口并写独立根因，再形成修复方案；两种推进模式都在改产品代码前人工确认目标版本和当前方案版本。确认只覆盖当轮列出的入口和非目标。新证据打中已确认不改的入口时，先修订目标再改代码。回归重放用户原始请求
 - **变更边界** — `allowed_paths` / `forbidden_paths` 路径守卫，每次文件修改必须校验合规性
 - **审计记录** — 执行记录、偏差记录、验证结果全程留痕，任何变更可追溯到源头分析
 - **回滚机制** — 三级回滚策略（精确文件恢复、Git 辅助恢复、脚本回滚）+ 偏差升级策略（连续 3 次失败自动升级为 HIGH 风险）
@@ -40,7 +41,7 @@ superCoder 将 AI Coding 从 **"自由生成代码"** 升级为 **"可控的软�
 
 产品发现、需求优化、范围澄清、价值/优先级判断，以及 PRD / BRD / MRD / 产品 spec 的完善，默认交由可用的产品分析技能处理。superCoder 保留需求分析能力，但只有用户直接点名 `$superCoder` / “使用 superCoder”，或上游启动技能显式指定 superCoder 接管时才在该阶段执行；“分析”“规划”等泛化措辞本身不会触发。
 
-普通代码审查优先使用当前 harness 的原生 review 能力；只有用户明确要求 superCoder review 或放行判断时才进入 `superCoder-review`。
+普通独立代码审查优先使用当前 harness 的原生 review 能力；明确 superCoder review/放行判断或本交付链的需求候选完成时进入 `superCoder-review`，后者主动组织原生或 fallback 审查并落账。
 
 ## 版本
 
@@ -64,6 +65,10 @@ development analysis → delivery plan → optional MR split → execution → v
 
 ### Gate-first 融合
 
+需求实现候选完成后，superCoder-review 主动触发 [Vibe Coding Code Review](skills/superCoder-review/references/vibe-coding-review.md)，检查本需求累计变更。STANDARD / CONTROLLED 将正式报告写入 reviews，Gate 与执行/验证账本引用报告及 finding 修复证据；LIGHT 在 light-task.md 内联记录。授权范围内确认缺陷自动修复，受影响验证与回审闭合后再声明目标完成。最终状态必须绑定 delivery_review 的累计文件与报告摘要；原生 review 可作引擎，不能替代落账与修复闭环。
+
+所有代码/方案 Review 与修复回审都由每轮新建的隔离 subAgent 执行，只收必要原始需求、契约、候选与真实证据，不继承实现者对话/推导。父 Agent 修复并落账，新 subAgent 回审；不可派发或没有真实返回时不以自审放行。单元与整体 review 均绑定真实 reviewer/implementer 身份、fork_none 上下文与派发引用。
+
 原开发流程的 analysis、plan、执行契约、current-task、progress、handoff/context/task-state、operations、execution record、validation 和需求落地摘要全部保留。执行契约通常是独立 MR；仅当 BUG 根因与 Plan 已明确、只有一个不可再拆 MR 且无需独立审批时，Plan 可直接承担 MR 契约，避免 Plan/MR 重复。Gate 内容仍统一融合到 `gates.md`。
 
 ### 推进模式与阶段升级
@@ -83,7 +88,7 @@ execution_policy:
 
 用户当前明确选择优先于已有账本、项目配置和默认值。可直接说“使用阶段开发检查模式，每个 MR 完成后等我确认”或“使用目标结果模式，自动完成这个目标”。仅请求计划时仍止于计划；配置不扩大任务授权。
 
-两种模式都保留质量门禁。STAGED_CHECK 的启动确认绑定具体单元及 revision；正常等待记为 WAITING_HUMAN_START，不影响当前单元已验收状态。GOAL_RESULT 的计划确认记录 AUTO_CHECKED 与检查证据，不伪造人工批准。阶段升级还必须满足账本一致性和适用的 Gate；含糊“继续”不能绕过人工等待点。
+两种模式都保留质量门禁。STAGED_CHECK 的启动确认绑定具体单元及 revision；正常等待记为 WAITING_HUMAN_START，不影响当前单元已验收状态。GOAL_RESULT 的非 BUG 计划确认记录 AUTO_CHECKED 与检查证据，不伪造人工批准。BUG 修复仍须显式确认当前方案后才能改代码。阶段升级还必须满足账本一致性和适用的 Gate；含糊“继续”不能绕过人工等待点。
 
 详细规则见 [开发推进模式](skills/superCoder/references/shared/advancement-mode.md)。
 
@@ -149,7 +154,7 @@ workspace:
   └── requirement-delivery-summary.md
 ```
 
-新建项目的 `development_project_id` 基础名称优先级：任务/MR 合约字段 → `.coder-config.yaml` workspace 字段 → `.coder-config.yaml` project.name → 仓库目录名。生成时规范化为 `<YYYYMMDD>-<base-name>`（项目创建日的本地日期）；已有项目原样沿用既有 ID，不跨日重命名。
+新建项目的 `development_project_id` 基础名称优先级：任务/MR 合约字段 → `.coder-config.yaml` workspace 字段 → `.coder-config.yaml` project.name → 仓库目录名。生成时规范化为 `<YYYYMMDD>-<base-name>`，日期在最前；禁止 `<base-name>-YYYYMMDD`。带日期的新建产物文件名同样以 `YYYYMMDD-` 开头。已有项目原样沿用既有 ID，不跨日重命名，也不为了把日期挪到前面而改名。
 
 ## 精简执行流程
 
@@ -202,7 +207,9 @@ superCoder/
   │   ├── opencode/
   │   ├── ops-agent/
   │   ├── deepseek/
-  │   └── glm/
+  │   ├── glm/
+  │   └── cursor-grok/              # 指向 hooks，本身不被自动加载
+  ├── hooks/                          # Cursor sessionStart 注入与协议 Read 去 limit
   └── tests/skill-behavior/           # 行为压力测试规格、runner 与 RED/GREEN 结果
 ```
 

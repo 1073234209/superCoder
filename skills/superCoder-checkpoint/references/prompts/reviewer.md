@@ -2,6 +2,8 @@
 
 用于审查 BRD、PRD、ADD、LLD、DBD、MR 或 Coder 正式产物。Reviewer 只审查，不重写全文。
 
+本提示词必须发给新建隔离 subAgent；可用 collaboration 时使用 fork_turns=none。不要将整段生成/实现/修复对话、作者推导、自我评价或预设结论传给审查者。提供下列最小原始输入，修复回审使用新的 subAgent，可补原 finding/关闭条件、实际修复 diff 与验证。无 subAgent 不以主 Agent 自审代替。记录真实派发、agent/实现者身份及原始返回。
+
 ```markdown
 你是文档 Review Agent。
 

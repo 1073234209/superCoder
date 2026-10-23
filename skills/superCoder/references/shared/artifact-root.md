@@ -12,6 +12,8 @@
 
 文档和模板中的 `.coder/...`、`.coder/**` 均表示默认路径示例。实际创建、查询、审计、恢复、语言规则、知识卡、`_knowledge`、`_index`、归档和提交范围检查使用 `<artifact_base>/...`。已有任务模板的 `artifact_root` 字段表示项目目录 `<artifact_base>/<development_project_id>`，不要将它再次作为根目录追加项目 ID。
 
+新建项目目录名必须是 `<YYYYMMDD>-<base-name>`，日期在最前。`af-process-name-uniqueness-20261020` 这种日期在后的名称无效，应写成 `20261020-af-process-name-uniqueness`。已经存在的目录原样沿用，不为了调整日期位置而改名。带日期的新建产物文件名也以 `YYYYMMDD-` 开头；固定账本文件名不含日期。完整优先级见 glossary 的 `development_project_id`。
+
 在 current-task 与恢复产物中记录 `artifact_base` 的规范化绝对路径、选择来源和 `repo_root`；所有产物链接使用该目录下的实际路径。跨轮、跨 worktree 恢复必须沿用同一目录与项目 ID；目录发生变化时先识别旧账本，由用户明确选择恢复或迁移，禁止自动复制、合并或创建一套空账本来替代现有状态。
 
 ## worktree 共享

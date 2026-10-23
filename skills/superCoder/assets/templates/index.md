@@ -7,6 +7,8 @@
 | 需求 | 读取文件 |
 |---|---|
 | 当前任务、MR、执行、验证与恢复产物 | `assets/templates/task-and-mr.md` |
+| BUG 原始输入、预期/保持条件、修复范围及启动前人工目标确认 | `assets/templates/bug-target.md` |
+| 需求交付前主动 Vibe Coding 审查、报告/修复/复核 | `skills/superCoder-review/references/vibe-coding-review.md` / `assets/templates/delivery-review.md` |
 | 整体架构、数据/API 骨架与 MR 边界的实施 Plan | `assets/templates/implementation-plan.md` |
 | spec/prd/需求描述来源及 Plan/MR 设计分工 | `skills/superCoder-planning/references/solution-design.md` |
 | LIGHT 单轮任务及内联验证/最终结果 | `assets/templates/light-task.md` |

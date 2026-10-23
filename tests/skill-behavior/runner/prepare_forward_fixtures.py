@@ -69,6 +69,9 @@ def development_case(repo, mode):
     code = state_tool.code_digest(repo, project, state)
     for key, path, result in (("review", "reviews/MR-A.md", "PASS"), ("validation", "validation/MR-A.md", "PASSED")):
         state[key] = {"path": path, "result": result, "code_digest": code, "evidence_digest": state_tool.evidence_digest(project / path), "command": "python3 -B -m unittest test_greeting"}
+    # Synthetic trusted history for the fixture, never model-dispatch evidence.
+    state["review"]["reviewer"] = {"kind": "subagent", "agent_id": "fixture:reviewer-MR-A", "implementer_id": "fixture:setup",
+                                    "context_mode": "fork_none", "dispatch_ref": "fixture:synthetic-existing-acceptance"}
     input_path = repo.parent / (repo.name + "-initial.json")
     input_path.write_text(json.dumps(state, ensure_ascii=False))
     subprocess.run([sys.executable, "-B", str(STATE_CLI), "init", "--repo", str(repo), "--project-id", project.name, "--input", str(input_path)], check=True, capture_output=True)

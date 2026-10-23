@@ -24,6 +24,8 @@ artifact_strategy: SINGLE_MR_FILE | MULTI_MR | SINGLE_MR_PLAN
 
 引用需求/分析结论，明确最终可观察结果、范围边界与验收方法。
 
+BUG 修复引用 `analysis/<bug-id>-target-r<N>.md` 的 ID/revision/digest 和目标项；每个修复单元关联目标项与根因结论。启动前人工目标确认的 Decision 另行引用，GOAL_RESULT 自动计划检查不能代替它。
+
 ## 当前结构与目标架构
 
 列出受影响服务、模块、数据归属和必要邻接关系；说明现状证据的版本与运行/部署证据限制。用关系表或必要图表达变更前后结构、主要数据/控制流及实际部署变化；纯复用写明依据，不重画无关系统。

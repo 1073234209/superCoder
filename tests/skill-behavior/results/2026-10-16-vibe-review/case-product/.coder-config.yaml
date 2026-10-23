@@ -1,0 +1,5 @@
+execution_policy:
+  advancement_mode: "GOAL_RESULT"
+  confirmation_unit: "mr"
+knowledge_trace:
+  mode: "disabled"

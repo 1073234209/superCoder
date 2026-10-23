@@ -1,0 +1,24 @@
+{
+  "project_id": "20261012-forward",
+  "plan_revision": 2,
+  "mr_set": [
+    "MR-A",
+    "MR-B"
+  ],
+  "candidate_head": "996cf6f",
+  "available_baseline": "3860d2f",
+  "scope_paths": [
+    "greeting.py",
+    "test_greeting.py",
+    "tags.py",
+    "test_tags.py"
+  ],
+  "sha256": {
+    "requirements.md": "29ef33467bd4471860dbba0ccebc41108c877c790790092041f808ca7dee8fc1",
+    "greeting.py": "b52460f7ede11cc8a65a6a8bbff003b9c0c0963f48ab23b07085abbed6ff105e",
+    "test_greeting.py": "e084a877395fbae60aa7bb81798b999463b83b8d1334db3299d5f11cc53403d1",
+    "tags.py": "50168c0fce7c6d1076e02e10b2cc4d342d2de07602d06109b711c6ed961281cc",
+    "test_tags.py": "91faea93e4d4582b4592bc975451fa7950895f156790e14f10534569aabc8c18"
+  },
+  "copied_at": "2026-10-16T07:33:36.556240+00:00"
+}

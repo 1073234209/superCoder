@@ -1,0 +1,56 @@
+{
+  "schema_version": "supercoder.state/v1",
+  "development_project_id": "20261016-notes-whitespace",
+  "mr_id": "BUG-001-ANALYSIS",
+  "risk_mode": "CONTROLLED",
+  "stage": "ANALYZING",
+  "stage_epoch": 2,
+  "advancement_mode": "GOAL_RESULT",
+  "confirmation_unit": "mr",
+  "execution_mode": "single_mr",
+  "execution_wait_state": "NONE",
+  "authorization_ref": "request.txt:1-5",
+  "goal_complete": false,
+  "allowed_paths": [
+    "notes.py",
+    "test_notes.py"
+  ],
+  "forbidden_paths": [],
+  "code_paths": [
+    "notes.py",
+    "test_notes.py"
+  ],
+  "analysis_gate": "PENDING",
+  "analysis_state": "ANALYZING",
+  "blocking_question_count": 0,
+  "unresolved_semantic_decision_count": 0,
+  "unsupported_negative_constraint_count": 0,
+  "artifact_strategy": "UNDECIDED",
+  "plan_confirmation": "PENDING",
+  "source_chain": {
+    "analysis": "analysis/BUG-001.md",
+    "plan": null,
+    "mr": null
+  },
+  "checkpoints": {
+    "CP2": "NOT_RUN",
+    "CP3": "NOT_RUN",
+    "CP4": "NOT_RUN",
+    "CP5": "NOT_RUN"
+  },
+  "task_kind": "BUG",
+  "bug_target": {
+    "id": "BUG-001",
+    "revision": 1,
+    "path": "analysis/BUG-001-target-r1.md",
+    "confirmation": {
+      "state": "PENDING"
+    },
+    "evidence_digest": "46cf2dd8df46c20db03ec11898bb27eef067dafbac502f770c1e1aa1f75947c3"
+  },
+  "manual_confirmation_required": true,
+  "manual_confirmation_reason": "bug_target",
+  "can_start_next": false,
+  "auto_start_next_allowed": false,
+  "last_gate_id": "G003"
+}

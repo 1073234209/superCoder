@@ -20,6 +20,8 @@ contract_refs: []                     # 当前公共契约的 ID、权威位置�
 
 `SINGLE_MR_PLAN` 仅用于 analysis 和 Plan 已通过的单 BUG MR；Plan 标记 `execution_contract: true` 并补齐 MR 合约字段，不创建等价 MR。其他单 MR 使用 `SINGLE_MR_FILE`，多个交付单元使用 `MULTI_MR`。
 
+目标最终交付另按 `skills/superCoder-review/references/vibe-coding-review.md` 记录 delivery_review 和正式报告引用；机器字段见 state-automation，报告正文用 delivery-review.md。当前单元 review 不能自动替代需求整体累计变更审查。
+
 ## 当前任务结构
 
 保持 `coder-current-task.md` 简短，通常控制在 300-600 个中文字符。不得包含长历史、完整日志或多个 MR 内容。
@@ -42,7 +44,7 @@ plan_confirmation: DRAFT_PENDING_CONFIRMATION | CONFIRMED | AUTO_CHECKED | BLOCK
 plan_approval_source: human | automatic_checks | none
 execution_wait_state: NONE | WAITING_HUMAN_START
 manual_confirmation_required: true | false
-manual_confirmation_reason: staged_boundary | explicit_user_request | startup_blocker | ambiguous_safe_plan | scope_change | none
+manual_confirmation_reason: bug_target | fix_plan | staged_boundary | explicit_user_request | startup_blocker | ambiguous_safe_plan | scope_change | none
 next_unit_approval:
   unit_id: string                      # 仅绑定待启动的完整任务/MR
   contract_revision: int
@@ -54,6 +56,7 @@ stage_last_transition:
   to: ANALYSIS | PLANNING | MR_SPLIT | READY | RUNNING | VERIFYING | ACCEPTED
   trigger: string                      # 人工启动确认，或 GOAL_RESULT 授权及 Checkpoint PASS 引用
 objective: string
+task_kind: FEATURE | BUG | REGRESSION | HOTFIX | INCIDENT  # 按真实任务分类；BUG 目标绑定见 state-automation
 repo_root: <absolute-code-repo-root>
 artifact_base: <absolute-resolved-artifact-base>
 artifact_base_source: user | workspace.artifact_root | default
@@ -118,7 +121,7 @@ auto_start_next_allowed: true | false
 
 `source_chain.plan` 和 `source_chain.mr` 是正式编码执行的硬门槛。分析中间态可以暂时没有 plan；计划待确认态可以暂时没有 MR；但状态必须是 `PENDING` 或 `BLOCKED` 且 `can_start_next: false`。任何 `READY`、`RUNNING`、`VERIFYING`、`ACCEPTED` 的编码任务都不得出现 `source_chain.plan: null` 或 `source_chain.mr: null`。
 
-推进字段按 `../../references/shared/advancement-mode.md` 维护：默认 STAGED_CHECK；`execution_mode` 仅表示范围。STAGED_CHECK 单元验收后的正常等待不改写当前 ACCEPTED，下一单元未确认时两个 start 标志均为 false。GOAL_RESULT 自动检查计划使用 AUTO_CHECKED，不写成 HUMAN_CONFIRMED；模式、确认边界和授权引用同步到进度、Gate 与恢复摘要。`next_unit_approval` 无待确认单元时不创建，启动后标记 CONSUMED，后续单元或新 revision 不复用。
+推进字段按 `../../references/shared/advancement-mode.md` 维护：默认 STAGED_CHECK；`execution_mode` 仅表示范围。STAGED_CHECK 单元验收后的正常等待不改写当前 ACCEPTED，下一单元未确认时两个 start 标志均为 false。GOAL_RESULT 对非 BUG 任务的自动检查计划使用 AUTO_CHECKED，不写成 HUMAN_CONFIRMED；BUG 修复方案必须 CONFIRMED 并绑定 fix_plan。模式、确认边界和授权引用同步到进度、Gate 与恢复摘要。`next_unit_approval` 无待确认单元时不创建，启动后标记 CONSUMED，后续单元或新 revision 不复用。
 
 ## 上下文路由字段
 
@@ -137,8 +140,7 @@ auto_start_next_allowed: true | false
 
 涉及依赖任务时，默认只读取依赖任务卡片头信息：状态、阻塞、输出物、更新时间和是否影响当前任务。只有依赖状态无法判断或当前任务显式要求时，才读取依赖详情。
 
-`handoff` 是跨模型、跨轮次和上下文压缩后的第一恢复入口。它必须保持短小，只记录目标、当前阶段、活动 MR、允许/禁止路径、已读文件、已改文件、验证状态、Checkpoint 状态、Blocker 和下一步协议，不粘贴完整日志、完整 diff 或完整 MR 正文。
-`context_summary` 和 `task_state` 是长任务恢复入口。它们应保持短小，只记录目标、边界、当前阶段、关键决策、未完成项、下一步和最近恢复点，不粘贴完整日志或完整 MR 正文。
+恢复正文按 `../../references/shared/recovery-layout.md` 分工：handoff 只给读取顺序与下一动作，context_summary 只给有效目标/不变量/Decision，task_state 只给当前 Task 索引和恢复点。当前摘要覆盖更新，不把每轮 Gate、测试计数和修复过程追加复制。
 `gate_ledger` 和 `review_reports` 是阶段放行入口。当前任务启动前只需读取 Gate 摘要和当前 MR 相关复核报告；若存在未处理 Blocker，当前任务只能修复对应问题或记录阻塞，不得继续执行。
 
 ## Markdown 状态源规则
@@ -553,50 +555,45 @@ review_profile:
   checklist_set: MR Checklist
 ```
 
-## task-state.md 模板
+## 恢复正文模板
+
+必要 epoch/阶段/活动单元字段由状态权威投影，正文只保存当前文件的职责；详细输入、输出和验收在 MR，不再复制。
+
+### task-state.md
 
 ```markdown
-# Task State
+# Task 恢复点
+- 当前执行契约：[MR](mrs/<mr-id>.md)
+- 当前 Task / 中断位置：
+- 最近 operation：[记录](records/<mr-id>-operations.md)
+- 未完成项 / Blocker / 下一动作：
 
-| 项 | 内容 |
-|---|---|
-| task_id |  |
-| mr_id |  |
-| 当前状态 | PENDING / READY / RUNNING / BLOCKED / VERIFYING / ACCEPTED |
-| 推进模式 / 来源 | STAGED_CHECK / GOAL_RESULT；user / ledger / config / default |
-| 确认边界 / 授权 | mr / task；authorization_ref |
-| 启动等待 / 确认记录 | NONE / WAITING_HUMAN_START；next_unit_approval 或无 |
-| 分析状态 | ANALYZING / BLOCKED_HUMAN_CONFIRMATION / HUMAN_INPUT_RECEIVED / ANALYSIS_READY / N/A |
-| Analysis Gate | PASSED / FAILED / N/A |
-| 阻塞问题 | `Q-*` 清单 / 无 |
-| Decision | `.coder/<development_project_id>/decisions/<decision-id>.md` / 无 |
-| 当前 MR Task |  |
-| 最近 operation_id |  |
-| 最近恢复点 |  |
-| 可干预点 | 需要用户确认 / 可继续执行 / 需要回退 / 等待验证 |
-| 下一 MR 启动方式 | 自动进入启动门禁 / 等待人工审核 / 阻塞待修复 / 无下一 MR |
-| 回退策略 |  |
-| 最近更新时间 |  |
-
-## MR Task 状态
-
-| step_id（Task ID） | task_type | 状态 | depends_on | 输入 | 输出 | 验证 / evidence | 阻塞 / 偏差 |
-|---|---|---|---|---|---|---|---|
-|  |  | TODO / DOING / DONE / BLOCKED / SKIPPED |  |  |  |  |  |
-
-## 可观察事实
-
-- 已读取：
-- 已修改：
-- 已验证：
-- 未完成：
-
-## 下一步
-
-- 
+| Task | 状态 | depends_on | 完成或恢复证据 |
+|---|---|---|---|
+| T001 | TODO / DOING / DONE / BLOCKED / SKIPPED | | |
 ```
 
-`task-state.md` 不是执行记录全文，只记录当前推进状态和恢复点。每完成、跳过、失败或调整一个 MR Task，都必须更新，并通过最近 `operation_id` 指向操作账本。
+### handoff.md
+
+```markdown
+# 交接入口
+- 先读：[Gate 当前摘要](gates.md#当前摘要) → [当前任务](coder-current-task.md) → [Task 恢复点](task-state.md)。
+- 本次中断/交接原因：
+- 下一允许动作及需先解决的条件：
+- 按需上下文：[目标与不变量](context-summary.md)；只读所涉 MR / Evidence 章节。
+```
+
+### context-summary.md
+
+```markdown
+# 有效上下文
+- 目标 / 非目标：
+- 继续工作必须保持的不变量：
+- 关键 Decision / 设计来源：使用可解析链接，不重抄正文。
+- 本轮新发现、下一执行者必须知道且未在权威文件表达的信息：
+```
+
+无新增上下文时保留有效条目与引用，不添加流水。每个 Task 变化更新 task-state 的当前行与最近 operation；历史操作保留在 records，普通 Gate 保留在 gates。既有恢复正文过长时先归档并核独有事实，不删正式领域产物。
 
 ## 操作账本模板
 

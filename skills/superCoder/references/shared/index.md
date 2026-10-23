@@ -20,6 +20,7 @@
 | bug_root_cause | `skills/superCoder-bug-root-cause/references/bug-root-cause.md` | BUG、缺陷、回归、线上问题、热修和 P0/P1/P2 修复的根因证据链 |
 | ledger_audit | `skills/superCoder-ledger-audit/references/ledger-audit.md` | 跨模型 / 跨工具恢复、完成态、下一 MR 切换和最终交付前的状态账本审计 |
 | review | `skills/superCoder-review/references/review.md` | 用户明确要求 superCoder 时的代码审查、质量审核、回归风险评估和放行判断 |
+| delivery_review | `skills/superCoder-review/references/vibe-coding-review.md` / `../../assets/templates/delivery-review.md` | 需求实现候选完成后主动审查累计变更、正式报告落账、范围内修复与新候选验证/回审 |
 | execution | `skills/superCoder-execution/references/execution.md` | 恢复门禁、阶段转换、pre-edit guard、路径守卫、实现、验证和 Gate 状态回写 |
 | checkpoint | `skills/superCoder-checkpoint/references/checkpoint.md` | 正式产物复核、依赖顺序检查、Blocker 处理和状态一致性 |
 | verification | `skills/superCoder-verification/SKILL.md` | 声明完成、修复、通过、可提交前的新鲜验证证据门 |
@@ -84,7 +85,7 @@
 ## 禁止重复承载的内容
 
 - `skills/*/SKILL.md` 不复制详细矩阵、CP 表格、15 步流程或模板正文，只保留触发、职责和路由。
-- `harness/*` 不承载 `.coder` 语义、根因矩阵或完成态规则，只做动作到工具的映射。
+- `harness/*` 不承载 `.coder` 语义、根因矩阵或完成态规则，只做动作到工具的映射。Cursor 的装载由 `hooks/session-start` 注入 `skills/using-superCoder/SKILL.md` 和入口全文，不把协议复制进 harness。
 - 本文件不承载协议正文，只记录模块边界和维护依赖。
 - `skills/superCoder/config/module-map.yaml` 不承载自然语言执行规则，只记录可检查的文件映射。
 - `skills/superCoder/assets/templates/` 不承载触发边界、任务是否可执行的判断规则。
@@ -103,3 +104,8 @@
 | 修改 Review 标准 | review 子技能、checkpoint checklist、reviewer prompt |
 | 修改 Generator / Reviewer / Fixer 边界 | checkpoint 子技能的 prompts、checkpoint 协议、document review checklist |
 | 修改模块映射规则 | `skills/superCoder/config/module-map.yaml`、本文件 |
+
+
+## 送审与恢复维护
+- `recovery-layout.md`：STANDARD / CONTROLLED 六份状态/恢复正文的职责、引用、覆盖回写与旧介质收敛。
+- `delivery-evidence.md`：规划验证、实施送审和修复回审的运行路径/场景覆盖、测试精度、候选冻结及差异证据。

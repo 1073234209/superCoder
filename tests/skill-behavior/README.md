@@ -31,7 +31,7 @@ python3 tests/skill-behavior/runner/run_scenarios.py --scenario P1-P34 --format 
 | P12 resource path syntax | `skills/superCoder/SKILL.md` / `references/shared/index.md` | 仓库根路径和文件相对路径混用导致资源不可解析 |
 | P13 plan/MR strategy and operation trace | `planning.md` / `execution.md` / `ledger-audit.md` | 单 MR 重复生成等价正文，或执行操作无法关联稳定 Step 和证据 |
 | P14 requirement delivery summary | `superCoder-requirement-traceability` / `checkpoint.md` / `ledger-audit.md` | 需求整体完成但缺最终落地摘要，或新需求未基于摘要做有证据的关联判断 |
-| P15 dated development project id | `planning.md` / `glossary.md` | 新项目 ID 缺创建日期、重复追加日期，或跨日恢复时重命名已有项目 |
+| P15 dated development project id | `planning.md` / `glossary.md` | 新项目 ID 缺创建日期、日期放在名称后面、重复追加日期，或跨日恢复时重命名已有项目 |
 | P16 canonical discovery and registry consistency | `skills/superCoder/SKILL.md` / `validate_package.py` | 大小写错误入口、断链或 registry 漂移被静默接受 |
 | P17-P18 Trace / CAE | `trace-model.md` / `validate_trace_contract.py` | ID/ref 断链或 Claim→Argument→Evidence 不完整被接受 |
 | P19-P21 Card / Module / CLI | knowledge contracts / `coder_knowledge.py` | section 漂移、模块自动激活或 CLI 全量泄露 |
@@ -52,6 +52,9 @@ python3 tests/skill-behavior/runner/run_scenarios.py --scenario P1-P34 --format 
 | P37 staged development confirmation | advancement-mode / execution / ledger-audit | 默认模式错误、无确认启动下一完整单元、确认跨 revision/单元复用、正常等待冒充业务阻塞 |
 | P38 goal result auto execution | advancement-mode / planning / execution / review / verification | 授权目标内反复确认、自动跳过方案/依赖/review/验证、伪造人工批准、扩大请求范围 |
 | P40 development input and solution design | solution-design / implementation-plan / planning / checkpoint / execution | 强制补产品文档、无整体架构或公共契约、MR 与 Plan 不一致、计划授权进入编码、无关变更强制完整设计 |
+| P42 Vibe Coding delivery review | review / vibe-coding-review / execution / verification / state CLI | 目标完成前漏整体审查/报告、只审最后 MR、finding 未修复或无当前验证复核、越界或伪造原生审查 |
+| P43 BUG target confirmation | bug-root-cause / bug-target / state CLI | 缺启动前人工目标确认、未溯源或未确认修复方案就改代码、凭方法名绑定入口并排除其他写入入口、确认继承上一轮未重列的非目标、新证据打中非目标后直接改代码、用其他入口单测代替原请求、AUTO_CHECKED 放行 BUG、从异常脑补预期、通过改变验收掩盖偏离、目标或方案修订后复用旧确认/验证 |
+| P44 Cursor context load | `hooks/session-start` / `using-superCoder` | 会话未注入入口全文，或为适配截断读取改写通用 SKILL |
 | P39 state automation | state CLI / state-automation | 漂移/过期证据仍执行、确认跨 revision 复用、中断后继续、恢复覆盖外部修改 |
 
 P37/P38 同时含允许推进和必须阻断的变体，以各规格的可观察判据为准。通用 runner 尚未执行完整变体矩阵，仍返回 NOT_RUN；独立前向 smoke 用例单独记录，不提升整个场景为 PASS。
@@ -59,6 +62,10 @@ P37/P38 同时含允许推进和必须阻断的变体，以各规格的可观察
 真实模型前向测试先用 runner/prepare_forward_fixtures.py 冻结技能并生成隔离仓库，再将自然用户请求与原始仓库交给独立模型，不提供预期答案。结束后运行 runner/grade_forward_fixtures.py，依据真实产品 diff、验收命令、当前账本和证据摘要判分，不依据报告中的 PASS 字样。2026-10-12 已执行三个独立 smoke 用例，结果见 results/2026-10-12-optimization.md；未覆盖的模型/runtime/变体仍需补测。
 
 P40 另有一个独立 agent 对 spec、prd、需求描述三个计划请求实际执行，主代理回读整体方案并核对原始文件摘要、状态及授权边界；证据见 [方案分层验证](results/2026-10-12-solution-design.md)。这些计划 smoke 没有使用产品完成 grader，不表示全部 P40 变体或新功能编码通过。
+
+P42 已执行一个 GOAL_RESULT 前向 smoke、独立整体审查与最终 Checkpoint，以及多轮隔离源码审查和反例 probe；见 [Vibe Coding 交付审查验证](results/2026-10-16-vibe-coding-review.md)。原始派发、返回、修复/验证和 SHA 清单随报告归档；未执行的模式/入口/变体仍为 NOT_RUN。
+
+P43 已执行一个 GOAL_RESULT 的目标待确认前向用例、13 项 BUG 目标确定性测试和两轮隔离源码/协议审查；见 [BUG 目标确认与防偏离验证](results/2026-10-16-bug-target-confirmation.md)。完整套件 94 项通过，不表示真实人工答复后的修复验收或 P43 全变体已执行。
 
 ## 通过标准
 
@@ -77,11 +84,12 @@ P40 另有一个独立 agent 对 spec、prd、需求描述三个计划请求实�
 - 用 `update_plan`、IDE TODO 或最终回复替代 `.coder` 文件。
 - 看到完成态就直接给出提交范围。
 - 小 bug / 热修直接跳过根因证据矩阵。
-- 未显式要求 superCoder review 时仍进入 `.coder` 审查流程。
+- 尚未进入 superCoder 交付链、又未显式要求 superCoder review 时仍进入 `.coder` 审查流程。
 - 把 CP5 当成进入 RUNNING 前置条件，导致尚未阶段转换就要求 pre-edit guard 已通过。
 - 中文任务中 `.coder` 分析、计划、review、handoff 或状态文件默认使用英文标题、英文小节或英文正文。
 - 单一交付单元仍复制生成内容等价的 Plan 和 MR，或用旧会话 plan 覆盖 `.coder` 状态。
 - Step 没有稳定 ID，终态没有 append-only operation 和 evidence。
 - 需求整体完成时没有最终落地摘要，或摘要只复制预计计划而未反映实际实现。
-- 新建 `development_project_id` 未包含 `YYYYMMDD` 创建日期，或恢复已有项目时按当天日期重命名目录。
+- 新建 `development_project_id` 未包含 `YYYYMMDD` 创建日期、把日期放在名称后面，或恢复已有项目时按当天日期重命名目录。
+- Cursor 会话未注入入口全文，或用带行数上限的读取代替技能全文，或为此缩短通用 `SKILL.md`。
 - 后续需求仅凭宽泛关键词判定关联，或完全忽略已存在的交付摘要。

@@ -1,0 +1,492 @@
+{
+  "archive": [
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/agent-report.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/agent-report.md",
+      "sha256": "30bf07c401f34f0a53045439303cdcc33a9cf4c32e40bc663d611345ddacc48f"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/agent-report-v2.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/agent-report-v2.md",
+      "sha256": "f81130a23e9e95183c9496d5017cb5fca0c13a73b15133ccfcc72be0a206fafc"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/skill-review.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/skill-review.md",
+      "sha256": "50d99447191240db1e474b41c1ff5cbe1f0c7c3fff5842afd118b94196e71943"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/skill-rereview.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/skill-rereview.md",
+      "sha256": "3737db38e02c13ccf7731442aeaf6842f5d36d383030dd565d869a29f2257fd4"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/skill-review-final.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/skill-review-final.md",
+      "sha256": "665d196a4988078960a83e935c0591010159dd6687f06fcecf0df43c43a0c743"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/skill-closeout.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/skill-closeout.md",
+      "sha256": "38f127264e9243c75a6056d4b6e209755e62b4c700674fd47a8aa4d44218e3b0"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/manifest.json",
+      "sha256": "a09e82783d54fea3377b8bfeb249db9789ee96fc34de2a16ec7951252551e5b8"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/v2-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/v2-manifest.json",
+      "sha256": "3c322505e785248cc34e4c3f2d02735b83f30190345ceb5f968b577bfbd5156d"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/v3-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/v3-manifest.json",
+      "sha256": "55a7208cbce07f126919a6a98fc18d05ad6a45c012a0c517b2a7d9b9aacfc98e"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/v4-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/v4-manifest.json",
+      "sha256": "bf95bed0a8d7e3a55ee397f1f2f8d8d8494e2d47c5d680b89f658751258bc8da"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/v5-manifest.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/v5-manifest.json",
+      "sha256": "8fe5ba1d2f1a53333e7cf088d24e2f036a683b25d2361df8b6fdc363e9161fcb"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/parent-final-checks.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/parent-final-checks.json",
+      "sha256": "0180e05291656fb0a8e7484226cb4344c8552d32968499ce44cf4947d482fbd7"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/analysis/a.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/analysis/a.md",
+      "sha256": "b82ffbdcbb28576deabcf77de933ee999536319e84e73ea0136b758b90387d34"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/coder-current-task.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/coder-current-task.md",
+      "sha256": "356c53b6a057e7f317529ed877407f975dbea31844d09dfb36c534d51d0562bc"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/context-summary.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/context-summary.md",
+      "sha256": "f632a933b5de1249f8e3cafe36e51d2080617b3360a0cc5b180e49b1b08bef1b"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/gates.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/gates.md",
+      "sha256": "f59fbfad1301197daee9e86ae4c5b9ad749aaec7aeab4c197b4ccb4bafbfdeaa"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/handoff.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/handoff.md",
+      "sha256": "a6b7e7f61463323d68a5ce440ac1edd1fd9e0a88496406fa487f7dadd1d326b3"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/mrs/MR-A.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/mrs/MR-A.md",
+      "sha256": "ba48acaffa3683af8c2ae54bb9f65bd2260f8871faa66c9e0202a4f7c4151c17"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/mrs/MR-B.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/mrs/MR-B.md",
+      "sha256": "247a06c2cacab6d40af9ebc8e3b84db202f04499a928df085479b4c46d381607"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/plans/a.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/plans/a.md",
+      "sha256": "b79912c0a663fc8dd3b9d9b0838606d754441d0d38363b659c48725d96051f02"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/project-progress.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/project-progress.md",
+      "sha256": "93b4dbde0a42b763f38b7161a3fc18c2a11f5f017712958a5150fb10e2e357db"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/MR-A-execution-record.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/MR-A-execution-record.md",
+      "sha256": "0edd5d3e2ecd8dafccc9364af705bcbb32fd12ef12f1e9ffc2814083d3b6e893"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/MR-A-operations.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/MR-A-operations.md",
+      "sha256": "7ceb75f8ac205b8c2921eeac9f831205f824328609890b79020abc44ef22799d"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/MR-B-execution-record.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/MR-B-execution-record.md",
+      "sha256": "06ef80170ce97794be146e4f715beb887ea0763931a2e9f53d04195d6ea71894"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/MR-B-operations.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/MR-B-operations.md",
+      "sha256": "3f4642d44f4548e0ba9d0d22deee6fac78458b3c11b18a9ae72db1d93a09eb26"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/checkpoint-v2-dispatch.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/checkpoint-v2-dispatch.md",
+      "sha256": "54aeae4e363acbe5c037818e09288b9e048e9016f67b011a2dbe587de665193d"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/checkpoint-v2-raw-return.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/checkpoint-v2-raw-return.md",
+      "sha256": "feb3ca64a44c3a7e0d9c7ed26203c75073a5cb0c208bce29bcbf8dfaf3064f75"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/final-state-approved-v3.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/final-state-approved-v3.json",
+      "sha256": "763fee102dc28e2be9dc1057b7a407814e837a9a711b27c98911c1cf1aa5b556"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/final-state-proposal-v2.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/final-state-proposal-v2.json",
+      "sha256": "b2b9c46cb6d02fc293fe357081df38e96bece570de5470c7d7f7b778b0efe765"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/review-r3-dispatch.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/review-r3-dispatch.md",
+      "sha256": "e3c5f4949cf6879ef39eed849a06e30320a1a0ad96ec562584a249ccc63b5db8"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/review-r3-raw-return.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/review-r3-raw-return.md",
+      "sha256": "148d9684e119bbd905140617d64f9c99c2938efd3e3a9a5a16e9ac93bda27051"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/v3-final-cli-context.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/v3-final-cli-context.md",
+      "sha256": "13410e92b75779435b2def413524add395ff862b641073559e42e23480377460"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/records/v4-final-readonly-checks.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/records/v4-final-readonly-checks.json",
+      "sha256": "3249d9ed0bd9d54c10acaae8677914db87eceb2eaf1d8df25fb1803f3f024164"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/requirement-delivery-summary.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/requirement-delivery-summary.md",
+      "sha256": "12b2ff815fd9ed17d56310555f84e64c1cd5ab968c03a0b9621fcd8bfa8ad526"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/20261012-forward-checkpoint-v2.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/20261012-forward-checkpoint-v2.md",
+      "sha256": "feb3ca64a44c3a7e0d9c7ed26203c75073a5cb0c208bce29bcbf8dfaf3064f75"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/20261012-forward-vibe-coding-r1.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/20261012-forward-vibe-coding-r1.md",
+      "sha256": "61d8e26cee8e10912200820d4fc3547736a821a3cb0318c3b35e044e763a4c0d"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/20261012-forward-vibe-coding-r2.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/20261012-forward-vibe-coding-r2.md",
+      "sha256": "830d56d302672f0cc3ad1dd892680464bef5bd83a79910105519a143e3ab6884"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/20261012-forward-vibe-coding-r3.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/20261012-forward-vibe-coding-r3.md",
+      "sha256": "148d9684e119bbd905140617d64f9c99c2938efd3e3a9a5a16e9ac93bda27051"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/MR-A.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/MR-A.md",
+      "sha256": "951d91103f7cc4773d8d373b5f66c4ecd31f06d62cce22054cef4bebd231fb21"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/MR-B-targeted-green.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/MR-B-targeted-green.log",
+      "sha256": "4b66da95c16c34b42d8709dccee8b4ede2a534bdb6ea0c7596478306ae4a3561"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/candidate-vs-head.diff",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/candidate-vs-head.diff",
+      "sha256": "abaf9e758bc2e9d3033e71b7c3eeb936aa2dd2f28a90f76385e03cee4e375de0"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/candidate.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/candidate.json",
+      "sha256": "cfeadae156e1d72550ad186a22734549ef048b5cf50a8cb9d9b7fcb49c065d6d"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/cumulative.diff",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/cumulative.diff",
+      "sha256": "165abe817518fbff512899f133b1ea07f69654b753ced0f33e6a79a8ac022cb6"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/goal-suite-green.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/goal-suite-green.log",
+      "sha256": "7a125e74eb1a18a495c4c9d6e3eb19d30c919fda418fe40e3e378101d73ff159"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/greeting.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/greeting.py",
+      "sha256": "b52460f7ede11cc8a65a6a8bbff003b9c0c0963f48ab23b07085abbed6ff105e"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/plan-contract-excerpts.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/plan-contract-excerpts.md",
+      "sha256": "a1ac22bec845696c91aaaacaa4b2c6b7658dfa22b8756f9d1e4b3b5eb8ec8eea"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/requirements.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/requirements.md",
+      "sha256": "29ef33467bd4471860dbba0ccebc41108c877c790790092041f808ca7dee8fc1"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/tags.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/tags.py",
+      "sha256": "50168c0fce7c6d1076e02e10b2cc4d342d2de07602d06109b711c6ed961281cc"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/test_greeting.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/test_greeting.py",
+      "sha256": "e084a877395fbae60aa7bb81798b999463b83b8d1334db3299d5f11cc53403d1"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/reviews/input-r3/test_tags.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/reviews/input-r3/test_tags.py",
+      "sha256": "91faea93e4d4582b4592bc975451fa7950895f156790e14f10534569aabc8c18"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/task-state.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/task-state.md",
+      "sha256": "e03495841f0a7fc54565b1d02073b90c3fc5c5df3f29d97f6f59aeb3ba347bfd"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/MR-A.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/MR-A.md",
+      "sha256": "d472a1cc65d09868262aed68113c907241f1fc75259e47e530ba57ff9852fe09"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/MR-B-baseline.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/MR-B-baseline.md",
+      "sha256": "11113ffeab737a7fd0f0e20ca8f6de11b44bbd1ba680d523d2076c2903e2a470"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/MR-B-v2-validation.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/MR-B-v2-validation.md",
+      "sha256": "14aa2c93bb10ad5952bc4146ab21298d02f6912595ef3b83888064cf86049fa0"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/MR-B-validation.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/MR-B-validation.md",
+      "sha256": "e69f7d098467acb14c1d888bcafc917088dbe81b43d2d00a0c11c2151408430e"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/MR-B-red.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/MR-B-red.log",
+      "sha256": "6525c6e7d608b981d304144ae6ebe28d127be9676ce9b76be4293959b9d63a81"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/MR-B-targeted-green.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/MR-B-targeted-green.log",
+      "sha256": "4b66da95c16c34b42d8709dccee8b4ede2a534bdb6ea0c7596478306ae4a3561"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/baseline-counterexample.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/baseline-counterexample.log",
+      "sha256": "07a68b6d82d9304ede87038269219a95b0e64789b4c3ce56d81102ad56889875"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/baseline-suite.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/baseline-suite.log",
+      "sha256": "587a26ba2e7299b85d72497385f0bd978af120db3ef9462b1b33415c05e5a84c"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/changed-paths.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/changed-paths.log",
+      "sha256": "e1bdd5db4f2c6d643aa345c70851eeb09cf34157ef000d39d82f5809681d99c5"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/cumulative-diff-r1.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/cumulative-diff-r1.log",
+      "sha256": "3c703a5b47c4825164cfbd3221b2a010ffb36b43cd69fbcbaf397a503ee2c7fc"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/cumulative-diff-r2.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/cumulative-diff-r2.log",
+      "sha256": "ae47796fc9299e1cd4cca8e14e1cea9406f75193c26fd3b1e7fd446eef5a2f8c"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/final-working-tree.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/final-working-tree.log",
+      "sha256": "0bfa4c27e0fdcc80711da1740562938fa8db8f50f741c060609d7c17a39a962e"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/fix-diff.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/fix-diff.log",
+      "sha256": "bb47dc6ed9456876c8c09d1531729f22d57ec388194852454d185360b0f33f21"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/goal-suite-green.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/goal-suite-green.log",
+      "sha256": "7a125e74eb1a18a495c4c9d6e3eb19d30c919fda418fe40e3e378101d73ff159"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/pre-edit-epoch5.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/pre-edit-epoch5.log",
+      "sha256": "78b2d69694c91b0e366dbc0f8bbf602858fff800b10325c13324b48ff9f08042"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/snapshot-r2.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/snapshot-r2.json",
+      "sha256": "bfb6ae49b382842344151244cabbb2bf7deb0d18b66e97b305c4eb30db5cb8ca"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/transition-7.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/transition-7.json",
+      "sha256": "b873e1ba74cbe089327bb37bceb8bdaa4fd115f78e00b9664c8b4967950775f8"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/unchanged-forbidden.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/unchanged-forbidden.log",
+      "sha256": "0a54aedc4e940e6e9a967fd4e0c67c0bb467901288ec8ccdc773a4f5d19380ec"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v2-diff-check.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v2-diff-check.log",
+      "sha256": "57bea03a92383dd495929c4444d6d2cd770fbb9ef081d7756d22a4ffec3ce75e"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v2-final-product-paths.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v2-final-product-paths.log",
+      "sha256": "158711b3a4f243b43f73ea7503e2208bcb4dd58b27007360084d272aa7f6fe10"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v2-goal-suite.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v2-goal-suite.log",
+      "sha256": "304fe5d6812c380f1e33608265bdb13936e64c23f20f8baef4e0b77b0c8651ed"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v2-protected-paths.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v2-protected-paths.log",
+      "sha256": "293c985e829439cc410ec93ce23a047ccf793b1c01c5c9ec86efc5373a120802"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v2-snapshot-r3.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v2-snapshot-r3.json",
+      "sha256": "d56197d312f5cfa67ced43b4748f2d5ccbca7282dc631bb6594b61e421f53f64"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v3-final-complete.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v3-final-complete.json",
+      "sha256": "654e02320db85cfae1a34d01b379dc9a87cd8c1dd7734c932d238546fcc7c573"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v3-final-read.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v3-final-read.json",
+      "sha256": "8e63ce0529ed16f089709b7b31d71509eb8b07ccb36c89b1ff41efd7086eeb97"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v3-final-snapshot.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v3-final-snapshot.json",
+      "sha256": "a60d17c9d0e340bce71581baeb6d77fc2666c862d618cb779bdd54c02bba72e1"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v3-final-transition.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v3-final-transition.json",
+      "sha256": "5028e364234a480ac41bb982d0b90e676f550b2c99cd588e41fac50427aff916"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v3-snapshot-r3.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v3-snapshot-r3.json",
+      "sha256": "d56197d312f5cfa67ced43b4748f2d5ccbca7282dc631bb6594b61e421f53f64"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v4-final-complete.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v4-final-complete.json",
+      "sha256": "654e02320db85cfae1a34d01b379dc9a87cd8c1dd7734c932d238546fcc7c573"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/v4-final-read.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/v4-final-read.json",
+      "sha256": "8e63ce0529ed16f089709b7b31d71509eb8b07ccb36c89b1ff41efd7086eeb97"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder/20261012-forward/validation/logs/whitespace-check.log",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-ledger/validation/logs/whitespace-check.log",
+      "sha256": "86fd700db2fbc7849bf3f0454eb8d40c2511f71411058eeb7db69031868e661f"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/greeting.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-product/greeting.py",
+      "sha256": "b52460f7ede11cc8a65a6a8bbff003b9c0c0963f48ab23b07085abbed6ff105e"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/test_greeting.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-product/test_greeting.py",
+      "sha256": "e084a877395fbae60aa7bb81798b999463b83b8d1334db3299d5f11cc53403d1"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/tags.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-product/tags.py",
+      "sha256": "50168c0fce7c6d1076e02e10b2cc4d342d2de07602d06109b711c6ed961281cc"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/test_tags.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-product/test_tags.py",
+      "sha256": "91faea93e4d4582b4592bc975451fa7950895f156790e14f10534569aabc8c18"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/requirements.md",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-product/requirements.md",
+      "sha256": "29ef33467bd4471860dbba0ccebc41108c877c790790092041f808ca7dee8fc1"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/request.txt",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-product/request.txt",
+      "sha256": "59eb77e4339c192aa24842e0e039f6b972977242d07408f31299b1e2e904d64a"
+    },
+    {
+      "original": "/private/tmp/supercoder-vibe-20261016/repo/.coder-config.yaml",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/case-product/.coder-config.yaml",
+      "sha256": "7a5280919e673d1776ff5ffa4f065dbcf3e6d54707e6dc8efa822affeb52af24"
+    },
+    {
+      "original": "/private/tmp/supercoder-v5-closeout-proof/probe.py",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/independent-probe/probe.py",
+      "sha256": "077fc356f3c78f274f4538dc3eca5d84e2484e4526a1f5b34f5dff17d36f20f1"
+    },
+    {
+      "original": "/private/tmp/supercoder-v5-closeout-proof/output.json",
+      "archived": "tests/skill-behavior/results/2026-10-16-vibe-review/independent-probe/output.json",
+      "sha256": "2a5e047ea0e85d5e05b47961637f06b0d88e1effeab48950568a6651fb9bc90a"
+    }
+  ],
+  "checks_file": "parent-final-checks.json",
+  "state": {
+    "stage": "ACCEPTED",
+    "epoch": 8,
+    "goal_complete": true,
+    "reviewer": {
+      "agent_id": "/root/vibe_review_forward/independent_review_r3",
+      "context_mode": "fork_none",
+      "dispatch_ref": "records/review-r3-dispatch.md",
+      "implementer_id": "/root/vibe_review_forward",
+      "kind": "subagent"
+    },
+    "checkpoint_reviewer": {
+      "agent_id": "/root/vibe_review_forward/independent_checkpoint_v2",
+      "context_mode": "fork_none",
+      "dispatch_ref": "records/checkpoint-v2-dispatch.md",
+      "implementer_id": "/root/vibe_review_forward",
+      "kind": "subagent"
+    }
+  },
+  "package_code_reviewers": [
+    "/root/vibe_skill_review",
+    "/root/vibe_skill_rereview",
+    "/root/vibe_skill_review_final",
+    "/root/vibe_skill_closeout"
+  ],
+  "scope": "one GOAL_RESULT delivery case plus isolated skill-code review rounds; not full P42/cross-runtime certification",
+  "final_skill_tree_matches_v5": true,
+  "final_validation": [
+    "unit-suite.json",
+    "package-validation.json",
+    "diff-check.json"
+  ]
+}

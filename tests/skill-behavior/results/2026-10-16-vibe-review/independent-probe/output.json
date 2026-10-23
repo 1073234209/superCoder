@@ -1,0 +1,85 @@
+{
+  "source_sha256": "15aad0ef46877f44798d24d59687dd31bf1da1c346f919bf64adab211d7c7c8d",
+  "results": [
+    {
+      "case": "same-byte-retarget",
+      "unit_changed": true,
+      "delivery_changed": true,
+      "same_algorithm": true,
+      "stale_review": "VERIFICATION_STALE",
+      "stale_validation": "VERIFICATION_STALE",
+      "ledger_unchanged_on_failure": true,
+      "fresh_rebound_accepted": true,
+      "stale_start_next_and_next_transition_rejected": true
+    },
+    {
+      "case": "same-final-multihop",
+      "unit_changed": true,
+      "delivery_changed": true,
+      "same_algorithm": true,
+      "stale_review": "VERIFICATION_STALE",
+      "stale_validation": "VERIFICATION_STALE",
+      "ledger_unchanged_on_failure": true,
+      "fresh_rebound_accepted": true,
+      "stale_start_next_and_next_transition_rejected": true
+    },
+    {
+      "case": "directory-component",
+      "unit_changed": true,
+      "delivery_changed": true,
+      "same_algorithm": true,
+      "stale_review": "VERIFICATION_STALE",
+      "stale_validation": "VERIFICATION_STALE",
+      "ledger_unchanged_on_failure": true,
+      "fresh_rebound_accepted": true,
+      "stale_start_next_and_next_transition_rejected": true
+    },
+    {
+      "case": "link-to-regular",
+      "unit_changed": true,
+      "delivery_changed": true,
+      "same_algorithm": true,
+      "stale_review": "VERIFICATION_STALE",
+      "stale_validation": "VERIFICATION_STALE",
+      "ledger_unchanged_on_failure": true,
+      "fresh_rebound_accepted": true,
+      "stale_start_next_and_next_transition_rejected": true
+    },
+    {
+      "case": "F1-nonaccepted-goal",
+      "rejected": 3,
+      "ledger_unchanged": true
+    },
+    {
+      "case": "F4-init-STANDARD",
+      "missing_review_reviewer_validation_rejected": true,
+      "no_machine_files": true
+    },
+    {
+      "case": "F4-init-LIGHT",
+      "missing_review_reviewer_validation_rejected": true,
+      "no_machine_files": true
+    },
+    {
+      "case": "accepted-init-positive",
+      "accepted": true
+    },
+    {
+      "case": "final-STANDARD",
+      "missing_delivery_rejected": true,
+      "valid_final_accepted": true,
+      "formal_path_negatives": true
+    },
+    {
+      "case": "final-LIGHT",
+      "missing_delivery_rejected": true,
+      "valid_final_accepted": true,
+      "formal_path_negatives": false
+    },
+    {
+      "case": "ordinary-hash-and-old-read",
+      "ordinary_hash_unchanged": true,
+      "legacy_missing_evidence_readable": true
+    }
+  ]
+}

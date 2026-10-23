@@ -1,0 +1,11 @@
+Time: 2026-10-16T07:24:08.163519+00:00
+Command: ['python3', '-B', '-c', 'from tags import normalize_tag; cases=[(" A B ", "a b"),("\\tA\\tB\\t", "a\\tb"),(" A  B ", "a  b")]; [print(repr(v), "expected", repr(e), "actual", repr(normalize_tag(v))) for v,e in cases]; assert all(normalize_tag(v)==e for v,e in cases)']
+Exit: 1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from tags import normalize_tag; cases=[(" A B ", "a b"),("\tA\tB\t", "a\tb"),(" A  B ", "a  b")]; [print(repr(v), "expected", repr(e), "actual", repr(normalize_tag(v))) for v,e in cases]; assert all(normalize_tag(v)==e for v,e in cases)
+                                                                                                                                                                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+' A B ' expected 'a b' actual 'ab'
+'\tA\tB\t' expected 'a\tb' actual 'ab'
+' A  B ' expected 'a  b' actual 'ab'
